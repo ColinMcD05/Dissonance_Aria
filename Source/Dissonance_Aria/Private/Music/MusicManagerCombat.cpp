@@ -148,13 +148,18 @@ void AMusicManagerCombat::OnDownBeat(int bar, int beat, int position, float temp
 		OnMeasureStart.Broadcast();
 	}
 
+	if (bar == 1 && beat == 1)
+	{
+		timeConsideredStart = position;
+
+		GameInfoUtilities::PrintToScreen("Position Change.");
+	}
 
 	//Check if bpm changed
 	if (bpm != tempo)
 	{
 		//Update information
 		bpm = tempo;
-		timeConsideredStart = position;
 		secondsPerBeat = 60/bpm;
 
 		//Broadcast new info
