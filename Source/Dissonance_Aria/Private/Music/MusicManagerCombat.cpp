@@ -151,8 +151,6 @@ void AMusicManagerCombat::OnDownBeat(int bar, int beat, int position, float temp
 	if (bar == 1 && beat == 1)
 	{
 		timeConsideredStart = position;
-
-		GameInfoUtilities::PrintToScreen("Position Change.");
 	}
 
 	//Check if bpm changed
