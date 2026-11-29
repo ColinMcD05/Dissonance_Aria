@@ -55,4 +55,4 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Song")
 	float length;
-};
+}
