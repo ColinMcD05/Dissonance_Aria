@@ -60,7 +60,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	TArray<FString> description;
 
-	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	E_ItemType itemType;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
@@ -73,6 +73,11 @@ class DISSONANCE_ARIA_API UPDA_Equipment : public UPDA_InventoryPiece
 	GENERATED_BODY()
 
 public:
+	UPDA_Equipment()
+	{
+		itemType = E_ItemType::Equipment;
+	}
+
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	TArray<FS_StatAffected> affectedStats;
 };
