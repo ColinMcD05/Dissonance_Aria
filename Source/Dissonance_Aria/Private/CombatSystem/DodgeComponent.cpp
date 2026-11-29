@@ -133,7 +133,7 @@ void UDodgeComponent::CalculateDodgeDistance(float& distance, FVector tempEndPoi
 	FHitResult hit;
 
 	UKismetSystemLibrary::LineTraceSingle(this, player->GetActorLocation(), tempEndPoint, UEngineTypes::ConvertToTraceType(ECC_GameTraceChannel5),
-		false, {}, EDrawDebugTrace::ForDuration, hit, true);
+		false, {}, EDrawDebugTrace::None, hit, true);
 
 	if (hit.bBlockingHit)
 	{
@@ -143,7 +143,7 @@ void UDodgeComponent::CalculateDodgeDistance(float& distance, FVector tempEndPoi
 	tempEndPoint.Z = player->GetMesh()->GetSocketLocation("Top").Z;
 
 	UKismetSystemLibrary::LineTraceSingle(this, player->GetMesh()->GetSocketLocation("Top"), tempEndPoint, UEngineTypes::ConvertToTraceType(ECC_GameTraceChannel5),
-		false, {}, EDrawDebugTrace::ForDuration, hit, true);
+		false, {}, EDrawDebugTrace::None, hit, true);
 
 	if (hit.bBlockingHit && distance > hit.Distance)
 		distance = hit.Distance - 50;
@@ -151,7 +151,7 @@ void UDodgeComponent::CalculateDodgeDistance(float& distance, FVector tempEndPoi
 	tempEndPoint.Z = player->GetMesh()->GetSocketLocation("Bottom").Z;
 
 	UKismetSystemLibrary::LineTraceSingle(this, player->GetMesh()->GetSocketLocation("Bottom"), tempEndPoint, UEngineTypes::ConvertToTraceType(ECC_GameTraceChannel5),
-		false, {}, EDrawDebugTrace::ForDuration, hit, true);
+		false, {}, EDrawDebugTrace::None, hit, true);
 
 	if (hit.bBlockingHit && distance > hit.Distance)
 		distance = hit.Distance - 50;
