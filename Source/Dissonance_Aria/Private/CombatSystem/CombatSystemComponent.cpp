@@ -6,6 +6,8 @@
 #include "Kismet/KismetMathLibrary.h"
 #include "Kismet/GameplayStatics.h"
 #include "Music/MusicManagerCombat.h"
+#include "FMODEvent.h"
+#include "FMODBlueprintStatics.h"
 
 #pragma region General/Setup
 // Sets default values for this component's properties
@@ -120,7 +122,16 @@ void UCombatSystemComponent::PerformInput()
 
 	musicMult = MusicalMultiplier();
 
+	UFMODBlueprintStatics::PlayEvent2D(this, attackSFX, true);
+
 	combo++;
+
+	if(combo < 5)
+		UFMODBlueprintStatics::PlayEvent2D(this, comboSFX, true);
+	else
+		UFMODBlueprintStatics::PlayEvent2D(this, maxComboSFX, true);
+
+
 	OnComboChange.Broadcast(combo);
 }
 #pragma endregion
@@ -389,8 +400,15 @@ bool UCombatSystemComponent::CanUseSpecial(float cost)
 #pragma region Combos
 void UCombatSystemComponent::RaiseBar(float raiseAmount)
 {
+	bool notFull = comboBar == 1;
+
 	comboBar = FMath::Clamp(comboBar + raiseAmount, 0, 1);
 	OnComboBarChange.Broadcast(comboBar);
+
+	if (comboBar == 1 && notFull)
+	{
+		UFMODBlueprintStatics::PlayEvent2D(this, comboBarFullSFX, true);
+	}
 }
 
 void UCombatSystemComponent::DepleteBar(float depleteAmount)

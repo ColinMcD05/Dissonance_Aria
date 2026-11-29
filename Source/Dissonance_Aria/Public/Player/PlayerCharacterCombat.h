@@ -153,6 +153,11 @@ private:
 	FTimerHandle resetLevelTimer;
 #pragma endregion
 
+#pragma region Sounds
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sounds", meta = (AllowPrivateAccess = "true"))
+	UFMODEvent* changeTuningSound;
+#pragma endregion
+
 #pragma region GameInfo
 	ADAGameStateCombat* gameState;
 

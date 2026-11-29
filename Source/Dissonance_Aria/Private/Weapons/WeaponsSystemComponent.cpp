@@ -95,20 +95,20 @@ void UWeaponsSystemComponent::SwapTunings(int tuning)
 //Check if can tune. -1 return to basic tuning. -2 no tuning
 int UWeaponsSystemComponent::CanTune(int tuning, TArray<E_QTEInput>& qteInputs)
 {
-	if (!canSwapTuning)
+	if (!canSwapTuning || equippedTunings.Num() <= tuning || tuning < -1)
 		return -2;
 
 	if (tuning < 0)
 	{
-		return -1;
-	}
-	if (equippedTunings.Num() <= tuning)
-	{
+		if (currentTuning == baseTuning)
+			return -2;
+
+		qteInputs = baseTuning->qteInputs;
 		return -1;
 	}
 	if (currentTuning == equippedTunings[tuning])
 	{
-		return -1;
+		return -2;
 	}
 
 	qteInputs = equippedTunings[tuning]->qteInputs;
