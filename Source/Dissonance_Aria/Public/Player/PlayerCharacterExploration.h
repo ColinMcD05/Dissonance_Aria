@@ -16,6 +16,8 @@ class APlayerControllerBase;
 
 #define MAX_NOTES 6
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnChangeMusicPlaying, bool, isPlaying);
+
 /**
  * 
  */
@@ -128,5 +130,10 @@ public:
 #pragma region Dialogue
 	UFUNCTION(BlueprintCallable, Category = "Dialogue")
 	void SetInDialogue(bool newInDialogue);
+#pragma endregion
+
+#pragma region Delegates
+	UPROPERTY(BlueprintAssignable)
+	FOnChangeMusicPlaying OnChangeMusicPlaying;
 #pragma endregion
 };
