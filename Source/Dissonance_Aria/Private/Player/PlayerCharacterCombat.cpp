@@ -17,6 +17,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Music/MusicManagerCombat.h"
 #include "Inventory/PDA_Equipment.h"
+#include "FMODBlueprintStatics.h"
 
 #pragma region General Setup
 // Sets default values
@@ -159,6 +160,11 @@ void APlayerCharacterCombat::SetMusicManager()
 
 		musicManager->OnBeat.AddUniqueDynamic(this, &APlayerCharacterCombat::CanPauseGame);
 	}
+
+	if (IsValid(weaponsSystem))
+	{
+		weaponsSystem->SwapTunings(-1);
+	}
 }
 #pragma endregion
 
@@ -290,13 +296,9 @@ void APlayerCharacterCombat::ReadSwapTuning(const FInputActionValue& value)
 
 	float tuning = weaponsSystem->CanTune(inputValue, qteInputs);
 
-	if (tuning > -1)
+	if (tuning >= -1)
 	{
 		StartTuning(inputValue, qteInputs);
-	}
-	else if (tuning == -1)
-	{
-		weaponsSystem->SwapTunings(-1);
 	}
 }
 
@@ -554,6 +556,7 @@ void APlayerCharacterCombat::ReadSuccess(bool successful, int tuning)
 	{
 		weaponsSystem->SwapTunings(tuning);
 		Execute_Heal(this, .15f, this);
+		UFMODBlueprintStatics::PlayEvent2D(this, changeTuningSound, true);
 	}
 }
 #pragma endregion
