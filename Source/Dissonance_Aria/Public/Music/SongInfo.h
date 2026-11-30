@@ -47,6 +47,11 @@ class DISSONANCE_ARIA_API UPDA_SongInfo : public UPDA_InventoryPiece
 	GENERATED_BODY()
 
 public:
+	UPDA_SongInfo()
+	{
+		itemType = E_ItemType::Song;
+	}
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Song")
 	TArray<UPDA_Notes*> notes;
 
@@ -55,4 +60,4 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Song")
 	float length;
-}
+};

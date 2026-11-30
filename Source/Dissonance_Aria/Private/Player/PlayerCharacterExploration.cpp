@@ -193,6 +193,8 @@ void APlayerCharacterExploration::MinigameStarted()
 	if (!canReadInput)
 		return;
 
+	OnChangeMusicPlaying.Broadcast(false);
+
 	notes.Empty();
 	performingMinigame = true;
 	canReadInput = false;
@@ -203,6 +205,8 @@ void APlayerCharacterExploration::MinigameStopped()
 {
 	if (!performingMinigame)
 		return;
+
+	OnChangeMusicPlaying.Broadcast(true);
 
 	performingMinigame = false;
 	canReadInput = true;
@@ -273,6 +277,7 @@ void APlayerCharacterExploration::PerformSong(const FInputActionValue& value)
 
 void APlayerCharacterExploration::MinigameDone()
 {
+	GetWorld()->GetTimerManager().ClearTimer(minigameDoneTimer);
 	UFMODBlueprintStatics::EventInstanceStop(currentSong);
 
 	performingMinigame = true;

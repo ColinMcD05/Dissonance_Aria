@@ -63,6 +63,11 @@ class DISSONANCE_ARIA_API UPDA_Tuning : public UPDA_InventoryPiece
 	GENERATED_BODY()
 
 public:
+	UPDA_Tuning()
+	{
+		itemType = E_ItemType::Tuning;
+	}
+
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Tunings")
 	E_Genre genre;
 
