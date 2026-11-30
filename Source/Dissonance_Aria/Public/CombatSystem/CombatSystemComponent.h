@@ -12,6 +12,7 @@
 
 class APlayerCharacterCombat;
 class AMusicManagerCombat;
+class UFMODEvent;
 
 #pragma region Enums
 UENUM(BlueprintType)
@@ -103,6 +104,20 @@ private:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combo", meta = (AllowPrivateAccess = "true", ClampMin = "0", ClampMax = "1"))
 	float depletionMult = 0.25;
+#pragma endregion
+
+#pragma region Sounds
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sounds", meta = (AllowPrivateAccess = "true"))
+	UFMODEvent* attackSFX;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sounds", meta = (AllowPrivateAccess = "true"))
+	UFMODEvent* comboSFX;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sounds", meta = (AllowPrivateAccess = "true"))
+	UFMODEvent* maxComboSFX;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sounds", meta = (AllowPrivateAccess = "true"))
+	UFMODEvent* comboBarFullSFX;
 #pragma endregion
 
 #pragma region Timer

@@ -26,4 +26,7 @@ public:
 	//Paragraphs of dialogue put together.
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dialogue")
 	TArray<FS_DialogueChunks> dialogueChunks;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Dialogue")
+	int widgetPosition;
 };
