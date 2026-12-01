@@ -741,6 +741,7 @@ void APlayerCharacterCombat::HandleDeath_Implementation(AActor* killer)
 {
 	if (IsValid(damageSystem))
 	{
+		damageSystem->OnReactionChanged.Broadcast(E_DamageResponse::None);
 		damageSystem->OnDeathStateChange.Broadcast(true);
 	}
 
