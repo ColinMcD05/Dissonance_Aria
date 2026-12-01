@@ -88,8 +88,8 @@ public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
-	UFUNCTION(BlueprintCallable)
-	void SetupInventory();
+	UFUNCTION(BlueprintCallable, Category = "Inventory")
+	void SettingInventory();
 #pragma endregion
 
 #pragma region Inventory

@@ -26,7 +26,7 @@ void UInventoryComponent::TickComponent(float DeltaTime, ELevelTick TickType, FA
 
 }
 
-void UInventoryComponent::SetupInventory()
+void UInventoryComponent::SettingInventory()
 {
 	expMult = 1;
 	goldMult = 1;
