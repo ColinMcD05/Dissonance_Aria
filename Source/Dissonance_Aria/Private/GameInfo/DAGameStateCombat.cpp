@@ -117,6 +117,20 @@ AActor* ADAGameStateCombat::GetClosestEnemy(AActor* player, int& currentIndex)
 	return closestEnemy;
 }
 
+void ADAGameStateCombat::SwapBossReference(AActor* newBoss)
+{
+	if (!IsValid(newBoss))
+		return;
+
+	if (enemies.Num() <= 0)
+	{
+		enemies.Add(newBoss);
+		return;
+	}
+
+	enemies[0] = newBoss;
+}
+
 void ADAGameStateCombat::SendLockedOn(AActor* newEnemy)
 {
 	if (!IsValid(newEnemy))

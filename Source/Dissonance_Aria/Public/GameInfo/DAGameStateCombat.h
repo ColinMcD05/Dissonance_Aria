@@ -47,6 +47,8 @@ public:
 	void SendLockedOn(AActor* newEnemy);
 	void UnsendLockedOn(AActor* newEnemy);
 
+	UFUNCTION(BlueprintCallable, Category = "Enemies")
+	void SwapBossReference(AActor* newBoss);
 #pragma region Delegates
 	UPROPERTY(BlueprintCallable, BlueprintAssignable)
 	FOnEnemyDeath OnEnemyDeath;
