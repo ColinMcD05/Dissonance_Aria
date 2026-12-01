@@ -17,9 +17,6 @@ UInventoryComponent::UInventoryComponent()
 void UInventoryComponent::BeginPlay()
 {
 	Super::BeginPlay();
-
-	expMult = 1;
-	goldMult = 1;
 }
 
 // Called every frame
@@ -29,6 +26,15 @@ void UInventoryComponent::TickComponent(float DeltaTime, ELevelTick TickType, FA
 
 }
 
+void UInventoryComponent::SetupInventory()
+{
+	expMult = 1;
+	goldMult = 1;
+
+	inventory.Append(startingTunings);
+	inventory.Append(foundSongs);
+	inventory.Append(gainedEquipment);
+}
 #pragma endregion
 
 void UInventoryComponent::CombatEnd(int gainedExp, int gainedGold)
