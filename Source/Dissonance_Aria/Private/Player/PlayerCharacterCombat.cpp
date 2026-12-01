@@ -142,6 +142,11 @@ void APlayerCharacterCombat::CombatStarted_Implementation()
 	}
 
 	OnPlayerSetUpDone.Broadcast();
+
+	if (IsValid(damageSystem))
+	{
+		damageSystem->OnDeathStateChange.Broadcast(false);
+	}
 }
 
 void APlayerCharacterCombat::SetMusicManager()
@@ -734,6 +739,11 @@ bool APlayerCharacterCombat::TakeDamage_Implementation(FS_DamageInfo damageInfo)
 
 void APlayerCharacterCombat::HandleDeath_Implementation(AActor* killer)
 {
+	if (IsValid(damageSystem))
+	{
+		damageSystem->OnDeathStateChange.Broadcast(true);
+	}
+
 	if (APlayerControllerBase* playerController = Cast<APlayerControllerBase>(GetController()))
 	{
 		canMove = false;
