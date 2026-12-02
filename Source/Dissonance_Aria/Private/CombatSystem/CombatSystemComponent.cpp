@@ -75,7 +75,7 @@ bool UCombatSystemComponent::ReadInput()
 
 	//GameInfoUtilities::PrintToScreen("Good");
 	//Resets timer incase it was running
-	GetWorld()->GetTimerManager().ClearTimer(resetAttackInfoTimer);
+	GetWorld()->GetTimerManager().ClearTimer(resetComboTimer);
 
 	//Get how close to beat input was
 	float beatPosition = musicManager->GetHowCloseToBeat();
@@ -100,6 +100,8 @@ bool UCombatSystemComponent::ReadInput()
 	//Set read input
 	canReadInput = false;
 	GetWorld()->GetTimerManager().SetTimer(readInputTimer, this, &UCombatSystemComponent::ResetReadInputs, 0.01f);
+
+	GetWorld()->GetTimerManager().ClearTimer(resetAttackInfoTimer);
 
 	return true;
 }
@@ -157,9 +159,7 @@ void UCombatSystemComponent::ResetAttackInfo()
 	//Sets previous direction to none
 	previousDirection = E_CombatDirections::None;
 
-	//Sets combo to 0
-	combo = 0;
-	OnComboChange.Broadcast(0);
+	GetWorld()->GetTimerManager().ClearTimer(resetAttackInfoTimer);
 }
 
 void UCombatSystemComponent::ResetOnDamage()
@@ -188,13 +188,13 @@ int UCombatSystemComponent::CheckIfValidAttack(float beatPosition)
 		return NO_ATTACK;
 
 	//If currently has attacked this beat, do not allow another attack
-	if (lastAttackBeat == musicManager->GetFocusedBeat())
+	if (lastAttackBeat == musicManager->GetFocusedBeat(preBeatLeniency, postBeatLeniency))
 	{
 		return NO_ATTACK;
 	}
 
 	//Set lastAttackBeat to the focus beat
-	lastAttackBeat = musicManager->GetFocusedBeat();
+	lastAttackBeat = musicManager->GetFocusedBeat(preBeatLeniency, postBeatLeniency);
 
 	//Check song position
 	if (beatPosition > preBeatLeniency && beatPosition < 1 - postBeatLeniency)
@@ -251,7 +251,7 @@ void UCombatSystemComponent::DealDamage(AActor*& actorHit, FS_DamageInfo& damage
 	else
 	{
 		changedDamage.damageAmount = FMath::RandRange(3,8) * musicMult;
-		RaiseBar(0.002);
+		RaiseBar(0.002f);
 	}
 
 	IDamageableInterface::Execute_TakeDamage(actorHit, changedDamage);
@@ -277,6 +277,7 @@ bool UCombatSystemComponent::StartCharge()
 {
 	//Resets timer incase it was running
 	GetWorld()->GetTimerManager().ClearTimer(resetAttackInfoTimer);
+	GetWorld()->GetTimerManager().ClearTimer(resetComboTimer);
 
 	//Get how close to beat input was
 	float beatPosition = musicManager->GetHowCloseToBeat();
@@ -289,7 +290,7 @@ bool UCombatSystemComponent::StartCharge()
 
 	isCharging = true;
 	canAttack = false;
-	lastAttackBeat = musicManager->GetFocusedBeat();
+	lastAttackBeat = musicManager->GetFocusedBeat(preBeatLeniency, postBeatLeniency);
 
 	passedChargingBeats = 0;
 	canCharge = false;
@@ -302,7 +303,7 @@ bool UCombatSystemComponent::StartCharge()
 
 void UCombatSystemComponent::Charge()
 {
-	if (!isCharging || lastAttackBeat == musicManager->GetFocusedBeat() || chargeSuccess != E_ChargeSuccess::None)
+	if (!isCharging || lastAttackBeat == musicManager->GetFocusedBeat(preBeatLeniency, postBeatLeniency) || chargeSuccess != E_ChargeSuccess::None)
 		return;
 
 	if (passedChargingBeats < maxChargedBeat)
@@ -453,18 +454,29 @@ void UCombatSystemComponent::DownBeat()
 	if (musicManager == nullptr)
 		return;
 
-	if (isCharging && lastAttackBeat != musicManager->GetFocusedBeat())
+	if (isCharging && lastAttackBeat != musicManager->GetFocusedBeat(preBeatLeniency, postBeatLeniency))
 	{
 		Charge();
 		return;
 	}
 
 	//Check if last attack equals the "focused" beat
-	if (lastAttackBeat == musicManager->GetFocusedBeat() || previousDirection == E_CombatDirections::None || !canAttack)
+	if (lastAttackBeat == musicManager->GetFocusedBeat(preBeatLeniency, postBeatLeniency) || !canAttack)
 		return;
 
-	//If last attack is different, set a timer to reset inputs
-	GetWorld()->GetTimerManager().SetTimer(resetAttackInfoTimer, this, &UCombatSystemComponent::ResetAttackInfo, resetTime);
+	if (previousDirection == E_CombatDirections::None)
+	{
+		//If last attack is different, set a timer to reset inputs
+		GetWorld()->GetTimerManager().SetTimer(resetAttackInfoTimer, this, &UCombatSystemComponent::ResetAttackInfo, resetTime);
+	}
+
+	//Reset beat if timer is not active
+	if (!GetWorld()->GetTimerManager().IsTimerActive(resetComboTimer))
+	{
+		double timeToReset = musicManager->GetSPB() * (3 + preBeatLeniency);
+
+		GetWorld()->GetTimerManager().SetTimer(resetComboTimer, this, &UCombatSystemComponent::ResetCombo, timeToReset);
+	}
 }
 #pragma endregion
 
@@ -476,7 +488,7 @@ void UCombatSystemComponent::SetIsDodging(E_Directions directions)
 	if (directions == E_Directions::None)
 	{
 		if(IsValid(musicManager))
-			lastAttackBeat = musicManager->GetFocusedBeat();
+			lastAttackBeat = musicManager->GetFocusedBeat(preBeatLeniency, postBeatLeniency);
 		
 		canAttack = true;
 		owner->ableToJump = true;

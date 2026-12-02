@@ -129,6 +129,8 @@ private:
 #pragma region Timer
 	FTimerHandle resetAttackInfoTimer;
 
+	FTimerHandle resetComboTimer;
+
 	FTimerHandle readInputTimer;
 
 	FTimerHandle chargeFailedTimer;

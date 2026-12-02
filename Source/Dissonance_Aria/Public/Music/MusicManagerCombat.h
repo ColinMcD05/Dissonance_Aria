@@ -66,7 +66,7 @@ public:
 	float GetHowCloseToBeat();
 
 	UFUNCTION(BlueprintCallable, BlueprintPure)
-	int GetFocusedBeat();
+	int GetFocusedBeat(float preBeat, float postBeat);
 
 	UFUNCTION(BlueprintCallable, BlueprintPure)
 	int GetBeatInTimeSig();

@@ -106,7 +106,7 @@ int UWeaponsSystemComponent::CanTune(int tuning, TArray<E_QTEInput>& qteInputs)
 		qteInputs = baseTuning->qteInputs;
 		return -1;
 	}
-	if (currentTuning == equippedTunings[tuning])
+	if (currentTuning == equippedTunings[tuning] || equippedTunings[tuning]->genre == E_Genre::None)
 	{
 		return -2;
 	}

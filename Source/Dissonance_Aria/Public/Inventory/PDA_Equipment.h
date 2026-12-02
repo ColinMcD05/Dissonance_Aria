@@ -25,6 +25,7 @@ enum class E_AdditiveType : uint8
 UENUM()
 enum class E_ItemType : uint8
 {
+	None UMETA(DisplayName = "None"),
 	Equipment UMETA(DisplayName = "Equipment"),
 	Potion UMETA(DisplayName = "Potion"),
 	Song UMETA(DisplayName = "Song"),
@@ -60,7 +61,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	TArray<FString> description;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	E_ItemType itemType;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
