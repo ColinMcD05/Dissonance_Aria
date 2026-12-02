@@ -65,6 +65,8 @@ void UCombatSystemComponent::TearDown()
 //Reads player input
 bool UCombatSystemComponent::ReadInput()
 {
+	goodAttack = true;
+
 	if (!canReadInput || !canAttack)
 	{
 		//ameInfoUtilities::PrintToScreen("Bad");
@@ -73,16 +75,23 @@ bool UCombatSystemComponent::ReadInput()
 
 	//GameInfoUtilities::PrintToScreen("Good");
 	//Resets timer incase it was running
-	GetWorld()->GetTimerManager().ClearTimer(resetAttackInfoTimer);
+	GetWorld()->GetTimerManager().ClearTimer(resetComboTimer);
 
 	//Get how close to beat input was
 	float beatPosition = musicManager->GetHowCloseToBeat();
 
-	//Validates attack input
-	if (!CheckIfValidAttack(beatPosition))
+	int validity = CheckIfValidAttack(beatPosition);
+
+	if (validity == NO_ATTACK)
 	{
-		ResetAttackInfo();
 		return false;
+	}
+
+	//Validates attack input
+	if (validity == BAD_ATTACK)
+	{
+		ResetCombo();
+		goodAttack = false;
 	}
 
 	//Performs input
@@ -91,6 +100,8 @@ bool UCombatSystemComponent::ReadInput()
 	//Set read input
 	canReadInput = false;
 	GetWorld()->GetTimerManager().SetTimer(readInputTimer, this, &UCombatSystemComponent::ResetReadInputs, 0.01f);
+
+	GetWorld()->GetTimerManager().ClearTimer(resetAttackInfoTimer);
 
 	return true;
 }
@@ -148,9 +159,7 @@ void UCombatSystemComponent::ResetAttackInfo()
 	//Sets previous direction to none
 	previousDirection = E_CombatDirections::None;
 
-	//Sets combo to 0
-	combo = 0;
-	OnComboChange.Broadcast(0);
+	GetWorld()->GetTimerManager().ClearTimer(resetAttackInfoTimer);
 }
 
 void UCombatSystemComponent::ResetOnDamage()
@@ -172,29 +181,29 @@ void UCombatSystemComponent::ResetOnDamage()
 }
 
 //Returns if the player can attack this turn
-bool UCombatSystemComponent::CheckIfValidAttack(float beatPosition)
+int UCombatSystemComponent::CheckIfValidAttack(float beatPosition)
 {
 	//Check if music manager exits
 	if (musicManager == nullptr)
-		return false;
+		return NO_ATTACK;
 
 	//If currently has attacked this beat, do not allow another attack
-	if (lastAttackBeat == musicManager->GetFocusedBeat())
+	if (lastAttackBeat == musicManager->GetFocusedBeat(preBeatLeniency, postBeatLeniency))
 	{
-		return false;
+		return NO_ATTACK;
 	}
+
+	//Set lastAttackBeat to the focus beat
+	lastAttackBeat = musicManager->GetFocusedBeat(preBeatLeniency, postBeatLeniency);
 
 	//Check song position
 	if (beatPosition > preBeatLeniency && beatPosition < 1 - postBeatLeniency)
 	{
 		//DepleteBar(beatPosition * depletionMult);
-		return false;
+		return BAD_ATTACK;
 	}
 
-	//Set lastAttackBeat to the focus beat
-	lastAttackBeat = musicManager->GetFocusedBeat();
-
-	return true;
+	return GOOD_ATTACK;
 }
 
 //Deals damage to hit actor
@@ -208,28 +217,42 @@ void UCombatSystemComponent::DealDamage(AActor*& actorHit, FS_DamageInfo& damage
 
 	FS_DamageInfo changedDamage = damageInfo;
 
-	//changedDamage.damageAmount *= powerMult;
-	if (musicMult > 0)
+	if (goodAttack)
 	{
-		changedDamage.damageAmount *= musicMult;
-	}
-	if (combo > 0)
-	{
-		changedDamage.damageAmount += combo * 0.2f;
-	}
-	/*
-	if (damageMults.Num() >= previousActions.Num())
-	{
-		//changedDamage.damageAmount *= damageMults[previousActions.Num() - 1];
-	}
-	if (previousActions.Num() && previousActions[previousActions.Num() - 1] == E_CombatActionType::HeavyAttack)
-	{
-		changedDamage.damageAmount *= 1.2f;
-	}
-	*/
-	float comboBarMult = FMath::Clamp(combo / 5, 1, maxBarMult);
+		//changedDamage.damageAmount *= powerMult;
+		if (musicMult > 0)
+		{
+			changedDamage.damageAmount *= musicMult;
+		}
+		if (combo > 0)
+		{
+			changedDamage.damageAmount += combo * 0.2f;
+		}
+		/*
+		if (damageMults.Num() >= previousActions.Num())
+		{
+			//changedDamage.damageAmount *= damageMults[previousActions.Num() - 1];
+		}
+		if (previousActions.Num() && previousActions[previousActions.Num() - 1] == E_CombatActionType::HeavyAttack)
+		{
+			changedDamage.damageAmount *= 1.2f;
+		}
+		*/
 
-	RaiseBar(baseBarFill * comboBarMult * musicMult);
+		if (passedChargingBeats != 0)
+		{
+			changedDamage.damageAmount *= passedChargingBeats;
+		}
+
+		float comboBarMult = FMath::Clamp(combo / 5, 1, maxBarMult);
+
+		RaiseBar(baseBarFill * comboBarMult * musicMult);
+	}
+	else
+	{
+		changedDamage.damageAmount = FMath::RandRange(3,8) * musicMult;
+		RaiseBar(0.002f);
+	}
 
 	IDamageableInterface::Execute_TakeDamage(actorHit, changedDamage);
 }
@@ -254,6 +277,7 @@ bool UCombatSystemComponent::StartCharge()
 {
 	//Resets timer incase it was running
 	GetWorld()->GetTimerManager().ClearTimer(resetAttackInfoTimer);
+	GetWorld()->GetTimerManager().ClearTimer(resetComboTimer);
 
 	//Get how close to beat input was
 	float beatPosition = musicManager->GetHowCloseToBeat();
@@ -263,14 +287,10 @@ bool UCombatSystemComponent::StartCharge()
 		GameInfoUtilities::PrintToScreen("Charging");
 		return false;
 	}
-	if (CheckIfValidAttack(beatPosition))
-	{
-		GameInfoUtilities::PrintToScreen(FString::SanitizeFloat(beatPosition));
-	}
 
 	isCharging = true;
 	canAttack = false;
-	lastAttackBeat = musicManager->GetFocusedBeat();
+	lastAttackBeat = musicManager->GetFocusedBeat(preBeatLeniency, postBeatLeniency);
 
 	passedChargingBeats = 0;
 	canCharge = false;
@@ -283,7 +303,7 @@ bool UCombatSystemComponent::StartCharge()
 
 void UCombatSystemComponent::Charge()
 {
-	if (!isCharging || lastAttackBeat == musicManager->GetFocusedBeat() || chargeSuccess != E_ChargeSuccess::None)
+	if (!isCharging || lastAttackBeat == musicManager->GetFocusedBeat(preBeatLeniency, postBeatLeniency) || chargeSuccess != E_ChargeSuccess::None)
 		return;
 
 	if (passedChargingBeats < maxChargedBeat)
@@ -416,6 +436,14 @@ void UCombatSystemComponent::DepleteBar(float depleteAmount)
 	comboBar = FMath::Clamp(comboBar - depleteAmount, 0, 1);
 	OnComboBarChange.Broadcast(comboBar);
 }
+
+void UCombatSystemComponent::ResetCombo()
+{
+	OnComboDrop.Broadcast();
+
+	combo = 0;
+	OnComboChange.Broadcast(0);
+}
 #pragma endregion
 
 #pragma region Downbeat
@@ -426,18 +454,29 @@ void UCombatSystemComponent::DownBeat()
 	if (musicManager == nullptr)
 		return;
 
-	if (isCharging && lastAttackBeat != musicManager->GetFocusedBeat())
+	if (isCharging && lastAttackBeat != musicManager->GetFocusedBeat(preBeatLeniency, postBeatLeniency))
 	{
 		Charge();
 		return;
 	}
 
 	//Check if last attack equals the "focused" beat
-	if (lastAttackBeat == musicManager->GetFocusedBeat() || previousDirection == E_CombatDirections::None || !canAttack)
+	if (lastAttackBeat == musicManager->GetFocusedBeat(preBeatLeniency, postBeatLeniency) || !canAttack)
 		return;
 
-	//If last attack is different, set a timer to reset inputs
-	GetWorld()->GetTimerManager().SetTimer(resetAttackInfoTimer, this, &UCombatSystemComponent::ResetAttackInfo, resetTime);
+	if (previousDirection == E_CombatDirections::None)
+	{
+		//If last attack is different, set a timer to reset inputs
+		GetWorld()->GetTimerManager().SetTimer(resetAttackInfoTimer, this, &UCombatSystemComponent::ResetAttackInfo, resetTime);
+	}
+
+	//Reset beat if timer is not active
+	if (!GetWorld()->GetTimerManager().IsTimerActive(resetComboTimer))
+	{
+		double timeToReset = musicManager->GetSPB() * (3 + preBeatLeniency);
+
+		GetWorld()->GetTimerManager().SetTimer(resetComboTimer, this, &UCombatSystemComponent::ResetCombo, timeToReset);
+	}
 }
 #pragma endregion
 
@@ -449,7 +488,7 @@ void UCombatSystemComponent::SetIsDodging(E_Directions directions)
 	if (directions == E_Directions::None)
 	{
 		if(IsValid(musicManager))
-			lastAttackBeat = musicManager->GetFocusedBeat();
+			lastAttackBeat = musicManager->GetFocusedBeat(preBeatLeniency, postBeatLeniency);
 		
 		canAttack = true;
 		owner->ableToJump = true;

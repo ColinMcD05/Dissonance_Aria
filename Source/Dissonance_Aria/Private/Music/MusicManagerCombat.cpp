@@ -124,9 +124,16 @@ float AMusicManagerCombat::GetHowCloseToBeat()
 	return position - FMath::Floor(position);
 }
 
-int AMusicManagerCombat::GetFocusedBeat()
+int AMusicManagerCombat::GetFocusedBeat(float preBeat, float postBeat)
 {
-	return currentBeat + FMath::RoundToInt(GetHowCloseToBeat());
+	float howClose = GetHowCloseToBeat();
+
+	if (howClose > postBeat + 0.05)
+	{
+		return currentBeat + 1;
+	}
+
+	return currentBeat;
 }
 
 int AMusicManagerCombat::GetBeatInTimeSig()
@@ -151,6 +158,7 @@ void AMusicManagerCombat::OnDownBeat(int bar, int beat, int position, float temp
 	if (bar == 1 && beat == 1)
 	{
 		timeConsideredStart = position;
+		currentBeat = 0;
 	}
 
 	//Check if bpm changed

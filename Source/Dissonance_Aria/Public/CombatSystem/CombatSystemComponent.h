@@ -14,6 +14,10 @@ class APlayerCharacterCombat;
 class AMusicManagerCombat;
 class UFMODEvent;
 
+#define GOOD_ATTACK 1
+#define BAD_ATTACK -1
+#define NO_ATTACK 0
+
 #pragma region Enums
 UENUM(BlueprintType)
 enum class E_ChargeSuccess : uint8
@@ -50,6 +54,8 @@ private:
 	bool isCharging = false;
 
 	bool canCharge = true;
+
+	bool goodAttack = false;
 #pragma endregion
 
 #pragma region Music
@@ -122,6 +128,8 @@ private:
 
 #pragma region Timer
 	FTimerHandle resetAttackInfoTimer;
+
+	FTimerHandle resetComboTimer;
 
 	FTimerHandle readInputTimer;
 
@@ -203,7 +211,7 @@ public:
 	void ResetAttackInfo();
 
 	//Returns if player is able to attack
-	bool CheckIfValidAttack(float beatPosition);
+	int CheckIfValidAttack(float beatPosition);
 
 	//Deals damage to hit actor
 	UFUNCTION(BlueprintCallable, Category = "Damage")
@@ -240,6 +248,8 @@ public:
 	void RaiseBar(float raiseAmount);
 
 	void DepleteBar(float depleteAmount);
+
+	void ResetCombo();
 #pragma endregion
 
 #pragma region DownBeat
