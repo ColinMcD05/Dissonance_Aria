@@ -75,7 +75,7 @@ void APlayerControllerBase::PlayerDeath_Implementation()
 	{
 		subsystem->RemoveMappingContext(combatMapping);
 	}
-	UnPossess();
+	//UnPossess();
 }
 
 void APlayerControllerBase::BackToLevel()

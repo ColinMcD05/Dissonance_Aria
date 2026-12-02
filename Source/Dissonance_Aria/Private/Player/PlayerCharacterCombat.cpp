@@ -133,6 +133,7 @@ void APlayerCharacterCombat::CombatStarted_Implementation()
 	lockOn = false;
 
 	canMove = true;
+	canReadInput = true;
 
 	GetEquipmentInfo();
 
@@ -748,6 +749,8 @@ void APlayerCharacterCombat::HandleDeath_Implementation(AActor* killer)
 	if (APlayerControllerBase* playerController = Cast<APlayerControllerBase>(GetController()))
 	{
 		canMove = false;
+		canReadInput = false;
+		lockOn = true;
 
 		playerController->PlayerDeath();
 		GetCharacterMovement()->StopActiveMovement();
