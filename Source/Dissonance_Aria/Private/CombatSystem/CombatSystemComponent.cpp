@@ -65,6 +65,8 @@ void UCombatSystemComponent::TearDown()
 //Reads player input
 bool UCombatSystemComponent::ReadInput()
 {
+	goodAttack = true;
+
 	if (!canReadInput || !canAttack)
 	{
 		//ameInfoUtilities::PrintToScreen("Bad");
@@ -78,11 +80,18 @@ bool UCombatSystemComponent::ReadInput()
 	//Get how close to beat input was
 	float beatPosition = musicManager->GetHowCloseToBeat();
 
-	//Validates attack input
-	if (!CheckIfValidAttack(beatPosition))
+	int validity = CheckIfValidAttack(beatPosition);
+
+	if (validity == 0)
 	{
-		ResetAttackInfo();
 		return false;
+	}
+
+	//Validates attack input
+	if (validity == -1)
+	{
+		ResetCombo();
+		goodAttack = false;
 	}
 
 	//Performs input
@@ -172,29 +181,29 @@ void UCombatSystemComponent::ResetOnDamage()
 }
 
 //Returns if the player can attack this turn
-bool UCombatSystemComponent::CheckIfValidAttack(float beatPosition)
+int UCombatSystemComponent::CheckIfValidAttack(float beatPosition)
 {
 	//Check if music manager exits
 	if (musicManager == nullptr)
-		return false;
+		return NO_ATTACK;
 
 	//If currently has attacked this beat, do not allow another attack
 	if (lastAttackBeat == musicManager->GetFocusedBeat())
 	{
-		return false;
-	}
-
-	//Check song position
-	if (beatPosition > preBeatLeniency && beatPosition < 1 - postBeatLeniency)
-	{
-		//DepleteBar(beatPosition * depletionMult);
-		return false;
+		return NO_ATTACK;
 	}
 
 	//Set lastAttackBeat to the focus beat
 	lastAttackBeat = musicManager->GetFocusedBeat();
 
-	return true;
+	//Check song position
+	if (beatPosition > preBeatLeniency && beatPosition < 1 - postBeatLeniency)
+	{
+		//DepleteBar(beatPosition * depletionMult);
+		return BAD_ATTACK;
+	}
+
+	return GOOD_ATTACK;
 }
 
 //Deals damage to hit actor
@@ -208,28 +217,42 @@ void UCombatSystemComponent::DealDamage(AActor*& actorHit, FS_DamageInfo& damage
 
 	FS_DamageInfo changedDamage = damageInfo;
 
-	//changedDamage.damageAmount *= powerMult;
-	if (musicMult > 0)
+	if (goodAttack)
 	{
-		changedDamage.damageAmount *= musicMult;
-	}
-	if (combo > 0)
-	{
-		changedDamage.damageAmount += combo * 0.2f;
-	}
-	/*
-	if (damageMults.Num() >= previousActions.Num())
-	{
-		//changedDamage.damageAmount *= damageMults[previousActions.Num() - 1];
-	}
-	if (previousActions.Num() && previousActions[previousActions.Num() - 1] == E_CombatActionType::HeavyAttack)
-	{
-		changedDamage.damageAmount *= 1.2f;
-	}
-	*/
-	float comboBarMult = FMath::Clamp(combo / 5, 1, maxBarMult);
+		//changedDamage.damageAmount *= powerMult;
+		if (musicMult > 0)
+		{
+			changedDamage.damageAmount *= musicMult;
+		}
+		if (combo > 0)
+		{
+			changedDamage.damageAmount += combo * 0.2f;
+		}
+		/*
+		if (damageMults.Num() >= previousActions.Num())
+		{
+			//changedDamage.damageAmount *= damageMults[previousActions.Num() - 1];
+		}
+		if (previousActions.Num() && previousActions[previousActions.Num() - 1] == E_CombatActionType::HeavyAttack)
+		{
+			changedDamage.damageAmount *= 1.2f;
+		}
+		*/
 
-	RaiseBar(baseBarFill * comboBarMult * musicMult);
+		if (passedChargingBeats != 0)
+		{
+			changedDamage.damageAmount *= passedChargingBeats;
+		}
+
+		float comboBarMult = FMath::Clamp(combo / 5, 1, maxBarMult);
+
+		RaiseBar(baseBarFill * comboBarMult * musicMult);
+	}
+	else
+	{
+		damageInfo.damageAmount = FMath::RandRange(3,8) * musicMult;
+		RaiseBar(0.002);
+	}
 
 	IDamageableInterface::Execute_TakeDamage(actorHit, changedDamage);
 }
@@ -262,10 +285,6 @@ bool UCombatSystemComponent::StartCharge()
 	{
 		GameInfoUtilities::PrintToScreen("Charging");
 		return false;
-	}
-	if (CheckIfValidAttack(beatPosition))
-	{
-		GameInfoUtilities::PrintToScreen(FString::SanitizeFloat(beatPosition));
 	}
 
 	isCharging = true;
@@ -415,6 +434,14 @@ void UCombatSystemComponent::DepleteBar(float depleteAmount)
 {
 	comboBar = FMath::Clamp(comboBar - depleteAmount, 0, 1);
 	OnComboBarChange.Broadcast(comboBar);
+}
+
+void UCombatSystemComponent::ResetCombo()
+{
+	OnComboDrop.Broadcast();
+
+	combo = 0;
+	OnComboChange.Broadcast(0);
 }
 #pragma endregion
 
