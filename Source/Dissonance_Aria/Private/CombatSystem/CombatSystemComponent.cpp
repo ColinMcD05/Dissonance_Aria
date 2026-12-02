@@ -82,13 +82,13 @@ bool UCombatSystemComponent::ReadInput()
 
 	int validity = CheckIfValidAttack(beatPosition);
 
-	if (validity == 0)
+	if (validity == NO_ATTACK)
 	{
 		return false;
 	}
 
 	//Validates attack input
-	if (validity == -1)
+	if (validity == BAD_ATTACK)
 	{
 		ResetCombo();
 		goodAttack = false;
@@ -250,7 +250,7 @@ void UCombatSystemComponent::DealDamage(AActor*& actorHit, FS_DamageInfo& damage
 	}
 	else
 	{
-		damageInfo.damageAmount = FMath::RandRange(3,8) * musicMult;
+		changedDamage.damageAmount = FMath::RandRange(3,8) * musicMult;
 		RaiseBar(0.002);
 	}
 
