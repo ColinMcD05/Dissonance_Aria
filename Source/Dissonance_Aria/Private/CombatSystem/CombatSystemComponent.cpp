@@ -36,6 +36,7 @@ void UCombatSystemComponent::BeginPlay()
 }
 #pragma endregion
 
+#pragma region Combat Setup 
 void UCombatSystemComponent::SetUp(AMusicManagerCombat* music)
 {
 	musicManager = music;
@@ -60,6 +61,7 @@ void UCombatSystemComponent::TearDown()
 	
 	musicManager = nullptr;
 }
+#pragma endregion
 
 #pragma region Input
 //Reads player input
@@ -464,7 +466,7 @@ void UCombatSystemComponent::DownBeat()
 	if (lastAttackBeat == musicManager->GetFocusedBeat(preBeatLeniency, postBeatLeniency) || !canAttack)
 		return;
 
-	if (previousDirection == E_CombatDirections::None)
+	if (previousDirection != E_CombatDirections::None)
 	{
 		//If last attack is different, set a timer to reset inputs
 		GetWorld()->GetTimerManager().SetTimer(resetAttackInfoTimer, this, &UCombatSystemComponent::ResetAttackInfo, resetTime);

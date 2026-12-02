@@ -75,7 +75,7 @@ private:
 	float postBeatLeniency = 0.25f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat", meta = (AllowPrivateAccess = "true", ClampMin = "0", ClampMax = "0.2"))
-	float resetTime = 0.05f;
+	float resetTime = 0.1f;
 
 	E_CombatDirections previousDirection = E_CombatDirections::None;
 
