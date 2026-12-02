@@ -38,7 +38,6 @@ void AMusicManagerCombat::BindEvents()
 	//Setup game state events
 	if (combat)
 	{
-		combat->OnCombatStart.AddUniqueDynamic(this, &AMusicManagerCombat::StartMusic);
 		combat->OnCombatEnd.AddUniqueDynamic(this, &AMusicManagerCombat::StopMusic);
 	}
 
@@ -65,6 +64,8 @@ void AMusicManagerCombat::StartMusic()
 //Stops music
 void AMusicManagerCombat::StopMusic(int exp, int gold)
 {
+	GameInfoUtilities::PrintToScreen("Playing");
+
 	if (audioComponent)
 		audioComponent->Stop();
 }
