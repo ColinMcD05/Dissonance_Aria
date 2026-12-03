@@ -69,6 +69,8 @@ void UInventoryComponent::GainItem(UPDA_InventoryPiece* newItem)
 			GainTuning(newTuning);
 		break;
 	case E_ItemType::Song:
+		if(UPDA_SongInfo* newSong = Cast<UPDA_SongInfo>(newItem))
+			foundSongs.AddUnique(newSong);
 		break;
 	case E_ItemType::Potion:
 		break;
@@ -88,7 +90,18 @@ void UInventoryComponent::GainTuning(UPDA_Tuning* newTuning)
 	if (equippedTunings.Num() < MAX_TUNING_AMOUNT)
 		equippedTunings.AddUnique(newTuning);
 	else
+	{
+		for (int i = 0; i < equippedTunings.Num(); i++)
+		{
+			if (equippedTunings[i]->itemType == E_ItemType::None)
+			{
+				equippedTunings[i] = newTuning;
+				return;
+			}
+		}
+
 		allTunings.AddUnique(newTuning);
+	}
 }
 #pragma endregion
 
