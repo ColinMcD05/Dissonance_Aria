@@ -148,7 +148,7 @@ public:
 	UFUNCTION()
 	void CombatEnd(int gainedExp, int gainedGold);
 
-	UFUNCTION(BlueprintCallable, Category = "EXP")
+	UFUNCTION(BlueprintCallable, BlueprintPure, Category = "EXP")
 	int GetEXP() { return weapon.exp.currentExperience; }
 #pragma endregion
 
