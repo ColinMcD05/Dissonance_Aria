@@ -138,7 +138,7 @@ public:
 
 #pragma region EndCombat
 	UFUNCTION()
-	void CombatEnd(int gainedExp, int gold);
+	void CombatEnd(int gainedExp, int gold, const TArray<UPDA_InventoryPiece*>& equipment);
 #pragma endregion
 
 #pragma region AttackInterface

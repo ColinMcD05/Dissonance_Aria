@@ -144,7 +144,7 @@ void AWeaponActor::ChangeWeaponStats(FS_Stats* newStats)
 #pragma endregion
 
 #pragma region EndCombat
-void AWeaponActor::CombatEnd(int gainedExp, int gold)
+void AWeaponActor::CombatEnd(int gainedExp, int gold, const TArray<UPDA_InventoryPiece*>& equipment)
 {
 	/*
 	weaponInfo.exp.currentExperience += gainedExp;

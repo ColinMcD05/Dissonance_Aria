@@ -62,7 +62,7 @@ void AMusicManagerCombat::StartMusic()
 }
 
 //Stops music
-void AMusicManagerCombat::StopMusic(int exp, int gold)
+void AMusicManagerCombat::StopMusic(int exp, int gold, const TArray<UPDA_InventoryPiece*>& equipment)
 {
 	GameInfoUtilities::PrintToScreen("Playing");
 

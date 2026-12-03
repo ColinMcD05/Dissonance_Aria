@@ -731,6 +731,8 @@ bool APlayerCharacterCombat::TakeDamage_Implementation(FS_DamageInfo damageInfo)
 			if (damageSystem->GetIsDead())
 			{
 				Execute_HandleDeath(this, damageInfo.damageCauser);
+				if (IsValid(musicManager))
+					musicManager->StopMusic(0, 0, {});
 			}
 			return true;
 		}
@@ -767,13 +769,13 @@ void APlayerCharacterCombat::ResetCurrentLevel()
 	UGameplayStatics::OpenLevel(GetWorld(), FName(*CurrentMap));
 }
 
-void APlayerCharacterCombat::CombatEnded(int exp, int gold)
+void APlayerCharacterCombat::CombatEnded(int exp, int gold, const TArray<UPDA_InventoryPiece*>& equipment)
 {
 	canMove = false;
 	GetCharacterMovement()->StopActiveMovement();
 
 	combatEnd = true;
-	inventory->CombatEnd(exp, gold);
+	inventory->CombatEnd(exp, gold, equipment);
 
 	if (IsValid(combatSystem))
 		combatSystem->TearDown();

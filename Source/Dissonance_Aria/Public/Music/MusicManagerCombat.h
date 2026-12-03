@@ -79,7 +79,7 @@ public:
 
 	//Stop music
 	UFUNCTION()
-	void StopMusic(int exp, int gold);
+	void StopMusic(int exp, int gold, const TArray<UPDA_InventoryPiece*>& equipment);
 
 	//Change the music channel
 	UFUNCTION()

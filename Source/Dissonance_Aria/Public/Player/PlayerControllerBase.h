@@ -59,7 +59,7 @@ public:
 	void SwapUI(E_GameStateType newState);
 
 	UFUNCTION(BlueprintCallable, Category = "Input")
-	void DisconnentPlayerInput(int exp, int gold);
+	void DisconnentPlayerInput(int exp, int gold, const TArray<UPDA_InventoryPiece*>& equipment);
 
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = "Death")
 	void PlayerDeath();
