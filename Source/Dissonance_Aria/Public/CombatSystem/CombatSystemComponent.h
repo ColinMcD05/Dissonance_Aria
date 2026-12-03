@@ -83,7 +83,7 @@ private:
 	float critRange = 0.1f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat", meta = (AllowPrivateAccess = "true", ClampMin = "0", ClampMax = "0.15"))
-	float critDamage = 2;
+	float critDamage = 1.75;
 
 	float musicMult;
 
