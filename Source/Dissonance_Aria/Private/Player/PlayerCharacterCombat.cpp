@@ -767,13 +767,13 @@ void APlayerCharacterCombat::ResetCurrentLevel()
 	UGameplayStatics::OpenLevel(GetWorld(), FName(*CurrentMap));
 }
 
-void APlayerCharacterCombat::CombatEnded(int exp, int gold)
+void APlayerCharacterCombat::CombatEnded(int exp, int gold, const TArray<UPDA_InventoryPiece*>& equipment)
 {
 	canMove = false;
 	GetCharacterMovement()->StopActiveMovement();
 
 	combatEnd = true;
-	inventory->CombatEnd(exp, gold);
+	inventory->CombatEnd(exp, gold, equipment);
 
 	if (IsValid(combatSystem))
 		combatSystem->TearDown();

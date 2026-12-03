@@ -18,6 +18,14 @@ void ADAGameStateCombat::CombatStarted()
 
 void ADAGameStateCombat::AddEnemies_Implementation(AActor* newEnemy)
 {
+	if (enemies.Num() == 0)
+	{
+		totalEnemyExp = 0;
+		totalEnemyGold = 0;
+
+		equipmentGained.Empty();
+	}
+
 	enemies.Add(newEnemy);
 	IncreaseTotalExpAndGold(newEnemy);
 
@@ -34,7 +42,7 @@ void ADAGameStateCombat::EnemyDead_Implementation(AActor* newEnemy)
 	if (enemies.Num() <= 0 && !finished)
 	{
 		finished = true;
-		OnCombatEnd.Broadcast(totalEnemyExp, totalEnemyGold);
+		OnCombatEnd.Broadcast(totalEnemyExp, totalEnemyGold, equipmentGained);
 	}
 }
 

@@ -183,7 +183,7 @@ public:
 	void ResetCurrentLevel();
 
 	UFUNCTION()
-	void CombatEnded(int exp, int gold);
+	void CombatEnded(int exp, int gold, const TArray<UPDA_InventoryPiece*>& equipment);
 
 #pragma region Getters
 	//Get the combat system

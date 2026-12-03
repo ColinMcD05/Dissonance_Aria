@@ -37,7 +37,7 @@ void UInventoryComponent::SettingInventory()
 }
 #pragma endregion
 
-void UInventoryComponent::CombatEnd(int gainedExp, int gainedGold)
+void UInventoryComponent::CombatEnd(int gainedExp, int gainedGold, const TArray<UPDA_InventoryPiece*>& equipment)
 {
 	weapon.exp.currentExperience += gainedExp * expMult;
 	LevelUp(&weapon, MAX_LEVEL);
