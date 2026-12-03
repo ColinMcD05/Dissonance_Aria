@@ -494,6 +494,8 @@ void UCombatSystemComponent::SetIsDodging(E_Directions directions)
 		
 		canAttack = true;
 		owner->ableToJump = true;
+
+		ResetAttackInfo();
 	}
 	else
 	{

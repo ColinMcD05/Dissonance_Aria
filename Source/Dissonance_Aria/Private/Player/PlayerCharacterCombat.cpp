@@ -731,6 +731,8 @@ bool APlayerCharacterCombat::TakeDamage_Implementation(FS_DamageInfo damageInfo)
 			if (damageSystem->GetIsDead())
 			{
 				Execute_HandleDeath(this, damageInfo.damageCauser);
+				if (IsValid(musicManager))
+					musicManager->StopMusic(0, 0, {});
 			}
 			return true;
 		}

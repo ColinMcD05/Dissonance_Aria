@@ -6,7 +6,7 @@
 #include "Engine/DataAsset.h"
 #include "PDA_Equipment.generated.h"
 
-UENUM()
+UENUM(BlueprintType)
 enum class E_StatType : uint8
 {
 	Health UMETA(DisplayName = "Health"),
@@ -15,14 +15,14 @@ enum class E_StatType : uint8
 	Gold UMETA(DisplayName = "Gold")
 };
 
-UENUM()
+UENUM(BlueprintType)
 enum class E_AdditiveType : uint8
 {
 	AddSub UMETA(DisplayName = "Add/Sub"),
 	MultDiv UMETA(DisplayName = "Mult/Div")
 };
 
-UENUM()
+UENUM(BlueprintType)
 enum class E_ItemType : uint8
 {
 	None UMETA(DisplayName = "None"),
