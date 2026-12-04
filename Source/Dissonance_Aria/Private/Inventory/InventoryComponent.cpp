@@ -160,25 +160,64 @@ void UInventoryComponent::GainEquipment(UPDA_Equipment* newEquipment)
 	gainedEquipment.AddUnique(newEquipment);
 }
 
-bool UInventoryComponent::SwapEquipment(UPDA_Equipment* newlyEquipped, UPDA_Equipment* removed)
+bool UInventoryComponent::SwapEquipment(UPDA_Equipment* itemOne, UPDA_Equipment* itemTwo)
 {
-	if (!equippedEquipment.Contains(removed) || !gainedEquipment.Contains(newlyEquipped))
+	if (!IsValid(itemOne) && !IsValid(itemTwo))
 	{
 		return false;
 	}
 
-	int i = equippedEquipment.Find(removed);
+	UPDA_Equipment* toInventory = nullptr;
+	UPDA_Equipment* toEquipped = nullptr;
 
-	if (i == INDEX_NONE)
+	if (IsValid(itemOne))
 	{
-		return false;
+		if (gainedEquipment.Contains(itemOne))
+		{
+			toInventory = itemOne;
+		}
+		else if (equippedEquipment.Contains(itemOne))
+		{
+			toEquipped = itemOne;
+		}
+	}
+	
+	if (IsValid(itemTwo))
+	{
+		if (gainedEquipment.Contains(itemTwo))
+		{
+			if (toInventory == itemOne)
+				return false;
+
+			toInventory = itemTwo;
+		}
+		else if (equippedEquipment.Contains(itemTwo))
+		{
+			if (toEquipped == itemOne)
+				return false;
+
+			toEquipped = itemTwo;
+		}
 	}
 
-	gainedEquipment.Remove(newlyEquipped);
-	gainedEquipment.Add(removed);
-	equippedEquipment[i] = newlyEquipped;
+	if (toEquipped == nullptr)
+		return false;
 
-	CheckForEquipmentMults();
+	if (toInventory != nullptr)
+	{
+		gainedEquipment.Add(toInventory);
+		inventory.Add(toInventory);
+
+		equippedEquipment.RemoveSingle(toInventory);
+	}
+
+	if (equippedEquipment.Num() >= MAX_EQUIPMENT)
+		return false;
+
+	equippedEquipment.Add(toEquipped);
+	gainedEquipment.RemoveSingle(toEquipped);
+	inventory.RemoveSingle(toEquipped);
+
 	return true;
 }
 
