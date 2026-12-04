@@ -51,7 +51,7 @@ void APlayerControllerBase::CombatStart()
 }
 
 //Clears all mappings
-void APlayerControllerBase::DisconnentPlayerInput(int exp, int gold)
+void APlayerControllerBase::DisconnentPlayerInput(int exp, int gold, const TArray<UPDA_InventoryPiece*>& equipment)
 {
 	if (UEnhancedInputLocalPlayerSubsystem* subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer()))
 	{

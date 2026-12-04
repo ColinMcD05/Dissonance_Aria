@@ -6,9 +6,11 @@
 #include "GameFramework/GameStateBase.h"
 #include "DAGameStateCombat.generated.h"
 
+class UPDA_InventoryPiece;
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnEnemyDeath, AActor*, enemy);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnEnemySpawned);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnCombatEnd, int, gainedExp, int, gainedGold);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnCombatEnd, int, gainedExp, int, gainedGold, const TArray<UPDA_InventoryPiece*>&, gainedEquipment);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnCombatStart);
 
 UCLASS()
@@ -22,6 +24,9 @@ private:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Experience", meta = (AllowPrivateAccess = "true"))
 	int totalEnemyGold;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Experience", meta = (AllowPrivateAccess = "true"))
+	TArray<UPDA_InventoryPiece*> equipmentGained;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Experience", meta = (AllowPrivateAccess = "true"))
 	TArray<AActor*> enemies;

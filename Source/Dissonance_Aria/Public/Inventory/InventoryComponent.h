@@ -146,7 +146,7 @@ public:
 
 #pragma region EXP
 	UFUNCTION()
-	void CombatEnd(int gainedExp, int gainedGold);
+	void CombatEnd(int gainedExp, int gainedGold, const TArray<UPDA_InventoryPiece*>& equipment);
 
 	UFUNCTION(BlueprintCallable, BlueprintPure, Category = "EXP")
 	int GetEXP() { return weapon.exp.currentExperience; }

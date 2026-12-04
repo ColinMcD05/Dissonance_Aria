@@ -37,7 +37,7 @@ void UInventoryComponent::SettingInventory()
 }
 #pragma endregion
 
-void UInventoryComponent::CombatEnd(int gainedExp, int gainedGold)
+void UInventoryComponent::CombatEnd(int gainedExp, int gainedGold, const TArray<UPDA_InventoryPiece*>& equipment)
 {
 	weapon.exp.currentExperience += gainedExp * expMult;
 	LevelUp(&weapon, MAX_LEVEL);
@@ -208,6 +208,9 @@ UPDA_SongInfo* UInventoryComponent::CompareSong(const TArray<UPDA_Notes*>& notes
 
 		for (int i = 0; i < notes.Num(); i++)
 		{
+			if (!IsValid(song->notes[i]))
+				break;
+
 			if (song->notes[i]->note.Compare(notes[i]->note, ESearchCase::IgnoreCase) != 0)
 			{
 				break;
