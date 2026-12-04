@@ -156,15 +156,8 @@ void UInventoryComponent::LevelUp(FS_WeaponInfo* info, int maxLevel)
 #pragma region Equipment
 void UInventoryComponent::GainEquipment(UPDA_Equipment* newEquipment)
 {
-	if (equippedEquipment.Num() < MAX_EQUIPMENT)
-	{
-		equippedEquipment.AddUnique(newEquipment);
-	}
-	else
-	{
-		inventory.AddUnique(newEquipment);
-		gainedEquipment.AddUnique(newEquipment);
-	}
+	inventory.AddUnique(newEquipment);
+	gainedEquipment.AddUnique(newEquipment);
 }
 
 bool UInventoryComponent::SwapEquipment(UPDA_Equipment* newlyEquipped, UPDA_Equipment* removed)

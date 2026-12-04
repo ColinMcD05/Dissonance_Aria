@@ -73,6 +73,7 @@ public:
 	void StopMinigame();
 #pragma endregion
 
+	UFUNCTION(BlueprintCallable)
 	void CanGoBackToLevel();
 
 	void BackToLevel();
