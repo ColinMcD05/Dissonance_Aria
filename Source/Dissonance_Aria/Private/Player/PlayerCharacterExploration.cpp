@@ -129,6 +129,8 @@ void APlayerCharacterExploration::SetInteractingObject(AActor* newInteractingAct
 
 		GameInfoUtilities::PrintToScreen("None");
 
+		ChangeInteractingUI(false);
+
 		return;
 	}
 
@@ -136,12 +138,16 @@ void APlayerCharacterExploration::SetInteractingObject(AActor* newInteractingAct
 	{
 		interactingActor = nullptr;
 		GameInfoUtilities::PrintToScreen("None");
+
+		ChangeInteractingUI(false);
 	}
 	else if(!leaving)
 	{
 		interactingActor = newInteractingActor;
 
 		GameInfoUtilities::PrintToScreen(newInteractingActor->GetName());
+
+		ChangeInteractingUI(true);
 	}
 }
 #pragma endregion
