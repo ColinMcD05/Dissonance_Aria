@@ -23,6 +23,7 @@ private:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Mesh", meta = (AllowPrivateAccess = "true"))
 	UBoxComponent* boxComponent;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chest", meta = (AllowPrivateAccess = "true"))
 	bool pickedUp = false;
 
 	UPROPERTY(EditAnywhere)

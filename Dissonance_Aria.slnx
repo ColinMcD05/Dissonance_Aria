@@ -10,14 +10,14 @@
     <Platform Name="Win64-arm64ec" />
   </Configurations>
   <Folder Name="/Engine/">
-    <Project Path="Intermediate/ProjectFiles/UE5.vcxproj" Id="67e3c8e7-ac09-3b48-b533-0048f3b056c1">
+    <Project Path="Intermediate/ProjectFiles/UE5.vcxproj" Id="486bde03-0f28-3aa3-a9bf-3db1fc8b5956">
       <BuildType Project="BuiltWithUnrealBuildTool" />
       <Platform Project="Win64" />
       <Build Project="false" />
     </Project>
   </Folder>
   <Folder Name="/Games/">
-    <Project Path="Intermediate/ProjectFiles/Dissonance_Aria.vcxproj" Id="04776eee-0e1d-3c81-92ea-b6f6047377fb">
+    <Project Path="Intermediate/ProjectFiles/Dissonance_Aria.vcxproj" Id="2139ef0f-c5e9-3fc4-9b0f-2564495fc9a7">
       <BuildType Solution="DebugGame Editor|Win64" Project="DebugGame_Editor" />
       <BuildType Solution="DebugGame Editor|Win64-arm64" Project="Win64_arm64_DebugGame_Editor" />
       <BuildType Solution="DebugGame Editor|Win64-arm64ec" Project="Win64_arm64ec_DebugGame_Editor" />
