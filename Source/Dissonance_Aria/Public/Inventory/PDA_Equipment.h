@@ -64,6 +64,12 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	E_ItemType itemType;
 
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	int buyAmount;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	int sellAmount;
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	int amount;
 };

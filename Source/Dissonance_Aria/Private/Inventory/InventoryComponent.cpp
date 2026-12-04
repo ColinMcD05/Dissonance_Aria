@@ -69,11 +69,29 @@ void UInventoryComponent::GainItem(UPDA_InventoryPiece* newItem)
 			GainTuning(newTuning);
 		break;
 	case E_ItemType::Song:
-		if(UPDA_SongInfo* newSong = Cast<UPDA_SongInfo>(newItem))
+		if (UPDA_SongInfo* newSong = Cast<UPDA_SongInfo>(newItem))
+		{
 			foundSongs.AddUnique(newSong);
+			inventory.AddUnique(newSong);
+		}
 		break;
 	case E_ItemType::Potion:
 		break;
+	}
+}
+
+void UInventoryComponent::RemoveItem(UPDA_InventoryPiece* lostItem)
+{
+	E_ItemType gainedType = lostItem->itemType;
+
+	switch (gainedType)
+	{
+	case  E_ItemType::Equipment:
+		if (UPDA_Equipment* lostEquipment = Cast<UPDA_Equipment>(lostItem))
+		{
+			gainedEquipment.RemoveSingle(lostEquipment);
+			inventory.RemoveSingle(lostEquipment);
+		}
 	}
 }
 #pragma endregion
@@ -101,6 +119,7 @@ void UInventoryComponent::GainTuning(UPDA_Tuning* newTuning)
 		}
 
 		allTunings.AddUnique(newTuning);
+		inventory.AddUnique(newTuning);
 	}
 }
 #pragma endregion
@@ -141,8 +160,11 @@ void UInventoryComponent::GainEquipment(UPDA_Equipment* newEquipment)
 	{
 		equippedEquipment.AddUnique(newEquipment);
 	}
-	else 
+	else
+	{
+		inventory.AddUnique(newEquipment);
 		gainedEquipment.AddUnique(newEquipment);
+	}
 }
 
 bool UInventoryComponent::SwapEquipment(UPDA_Equipment* newlyEquipped, UPDA_Equipment* removed)

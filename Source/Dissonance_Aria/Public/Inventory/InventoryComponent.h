@@ -98,6 +98,9 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Inventory")
 	void GainItem(UPDA_InventoryPiece* newItem);
+
+	UFUNCTION(BlueprintCallable, Category = "Inventory")
+	void RemoveItem(UPDA_InventoryPiece* lostItem);
 #pragma endregion
 
 #pragma region Weapon and Tunings
