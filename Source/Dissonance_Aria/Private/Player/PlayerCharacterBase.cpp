@@ -106,6 +106,9 @@ void APlayerCharacterBase::Look_Implementation(const FInputActionValue& value)
 
 void APlayerCharacterBase::PauseGame_Implementation()
 {
+	if (!canPause)
+		return;
+
 	Cast<APlayerControllerBase>(GetController())->PausedGame();
 	//GameInfoUtilities::PrintToScreen("Paused");
 }
