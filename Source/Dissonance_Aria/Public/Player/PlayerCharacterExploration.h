@@ -98,6 +98,9 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Interact")
 	void SetInteractingObject(AActor* newInteractingActor, bool leaving = false);
+
+	UFUNCTION(BlueprintCallable, BlueprintImplementableEvent, Category = "Interact")
+	void ChangeInteractingUI(bool on);
 #pragma endregion
 
 #pragma region Camera
