@@ -296,6 +296,7 @@ void APlayerCharacterExploration::SetInDialogue(bool newInDialogue)
 {
 	inDialogue = newInDialogue;
 	canReadInput = !newInDialogue;
+	canPause = !newInDialogue;
 
 	GameInfoUtilities::GetDAGameMode<ADAGameModeBase>(this)->OnDialogueChanged.Broadcast(newInDialogue);
 }

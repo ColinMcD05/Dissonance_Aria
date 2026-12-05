@@ -55,7 +55,7 @@ void UInventoryComponent::GainItem(UPDA_InventoryPiece* newItem)
 		{
 			return;
 		}
-		return;
+		//return;
 	}
 
 	switch (gainedType)
@@ -156,36 +156,86 @@ void UInventoryComponent::LevelUp(FS_WeaponInfo* info, int maxLevel)
 #pragma region Equipment
 void UInventoryComponent::GainEquipment(UPDA_Equipment* newEquipment)
 {
-	if (equippedEquipment.Num() < MAX_EQUIPMENT)
+	inventory.Add(newEquipment);
+	gainedEquipment.Add(newEquipment);
+}
+
+bool UInventoryComponent::SwapEquipment(UPDA_Equipment* itemOne, UPDA_Equipment* itemTwo)
+{
+	if (!IsValid(itemOne) && !IsValid(itemTwo))
 	{
-		equippedEquipment.AddUnique(newEquipment);
+		return false;
+	}
+
+	UPDA_Equipment* toInventory = nullptr;
+	UPDA_Equipment* toEquipped = nullptr;
+
+	if (IsValid(itemOne))
+	{
+		if (gainedEquipment.Contains(itemOne))
+		{
+			toEquipped = itemOne;
+		}
+		else if (equippedEquipment.Contains(itemOne))
+		{
+			toInventory = itemOne;
+		}
+	}
+	
+	if (IsValid(itemTwo))
+	{
+		if (gainedEquipment.Contains(itemTwo))
+		{
+			if (toEquipped == itemOne)
+				return false;
+
+			toEquipped = itemTwo;
+		}
+		else if (equippedEquipment.Contains(itemTwo))
+		{
+			if (toInventory == itemOne)
+				return false;
+
+			toInventory = itemTwo;
+		}
+	}
+
+	if (toEquipped == nullptr)
+	{
+		GameInfoUtilities::PrintToScreen("NoEquipped");
+		return false;
+	}
+
+	int index = -1;
+	gainedEquipment.Find(toEquipped, index);
+
+	if (toInventory != nullptr)
+	{
+		gainedEquipment[index] = toInventory;
+
+		inventory.Find(toEquipped, index);
+
+		inventory[index] = toInventory;
+
+		equippedEquipment.Find(toInventory, index);
+	}
+	else
+		index = -1;
+
+	if (equippedEquipment.Num() > MAX_EQUIPMENT)
+		return false;
+
+	if (index == -1)
+	{
+		equippedEquipment.Add(toEquipped);
+
+		gainedEquipment.RemoveSingle(toEquipped);
+		inventory.RemoveSingle(toEquipped);
 	}
 	else
 	{
-		inventory.AddUnique(newEquipment);
-		gainedEquipment.AddUnique(newEquipment);
+		equippedEquipment[index] = toEquipped;
 	}
-}
-
-bool UInventoryComponent::SwapEquipment(UPDA_Equipment* newlyEquipped, UPDA_Equipment* removed)
-{
-	if (!equippedEquipment.Contains(removed) || !gainedEquipment.Contains(newlyEquipped))
-	{
-		return false;
-	}
-
-	int i = equippedEquipment.Find(removed);
-
-	if (i == INDEX_NONE)
-	{
-		return false;
-	}
-
-	gainedEquipment.Remove(newlyEquipped);
-	gainedEquipment.Add(removed);
-	equippedEquipment[i] = newlyEquipped;
-
-	CheckForEquipmentMults();
 	return true;
 }
 

@@ -6,7 +6,10 @@
 #include "GameFramework/Character.h"
 #include "InputAction.h"
 #include "Player/PlayerWalkSpeeds.h"
+#include "Input/ControllerTypeInfo.h"
 #include "PlayerCharacterBase.generated.h"
+
+class APlayerControllerBase;
 
 UCLASS()
 class DISSONANCE_ARIA_API APlayerCharacterBase : public ACharacter
@@ -39,11 +42,13 @@ private:
 	E_SpeedTypes currentSpeedType;
 
 	FTimerHandle resetSpeed;
-
 protected:
 
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera", meta = (AllowPrivateAccess = "true"))
+	bool canPause = true;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera", meta = (AllowPrivateAccess = "true"))
 	bool useFreeCamera;
@@ -53,6 +58,11 @@ protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera", meta = (AllowPrivateAccess = "true"))
 	float freeCameraRotationLowerLimit = -15;
+
+	APlayerControllerBase* controller;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "GameStateInfo", meta = (AllowPrivateAccess = "true"))
+	E_ControllerType controllerType = E_ControllerType::Keyboard;
 
 public:	
 	bool canReadInput = true;
@@ -71,6 +81,9 @@ public:
 
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
 	void Move(const FInputActionValue& value);
+
+	UFUNCTION(BlueprintCallable)
+	void SetCanPause(bool pauseCan) { canPause = pauseCan; }
 
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
 	void Sprint();
@@ -100,4 +113,10 @@ public:
 	void ResetSpeed();
 
 	UInputAction* GetMove() { return move; }
+
+	//Read end combat
+	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = "Input")
+	void ReadAnyKey(FKey pressedKey);
+
+	E_ControllerType KeyboardOrGamepad(FKey pressedKey);
 };
