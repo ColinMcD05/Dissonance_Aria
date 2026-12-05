@@ -50,8 +50,10 @@ private:
 	FTimerHandle iFrameTimer;
 
 	UPROPERTY(EditAnywhere, Category = "Sounds")
-	UFMODEvent* deathSound;
+	bool soundsFollow;
 
+	UPROPERTY(EditAnywhere, Category = "Sounds")
+	UFMODEvent* deathSound;
 
 	UPROPERTY(EditAnywhere, Category = "Sounds")
 	UFMODEvent* hitSound;
