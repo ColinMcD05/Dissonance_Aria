@@ -58,8 +58,6 @@ void APlayerControllerBase::DisconnentPlayerInput(int exp, int gold, const TArra
 		subsystem->RemoveMappingContext(combatMapping);
 	}
 	UnPossess();
-
-	GetWorld()->GetTimerManager().SetTimer(canGoBackTimer, this, &APlayerControllerBase::CanGoBackToLevel, 0.5f);
 }
 
 void APlayerControllerBase::CanGoBackToLevel()

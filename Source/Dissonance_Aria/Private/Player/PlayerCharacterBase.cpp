@@ -22,6 +22,8 @@ void APlayerCharacterBase::BeginPlay()
 	Super::BeginPlay();
 
 	SetSpeedByType(E_SpeedTypes::Walking);
+
+	controller = Cast<APlayerControllerBase>(Controller);
 }
 
 // Called every frame
@@ -45,6 +47,7 @@ void APlayerCharacterBase::SetupPlayerInputComponent(UInputComponent* PlayerInpu
 		inputComponent->BindAction(sprint, ETriggerEvent::Canceled, this, &APlayerCharacterBase::SprintCancel);
 		inputComponent->BindAction(sprint, ETriggerEvent::Completed, this, &APlayerCharacterBase::SprintCancel);
 		inputComponent->BindAction(pause, ETriggerEvent::Triggered, this, &APlayerCharacterBase::PauseGame);
+		PlayerInputComponent->BindKey(EKeys::AnyKey, IE_Pressed, this, &APlayerCharacterBase::ReadAnyKey);
 
 		if (useFreeCamera)
 		{
@@ -106,8 +109,40 @@ void APlayerCharacterBase::Look_Implementation(const FInputActionValue& value)
 
 void APlayerCharacterBase::PauseGame_Implementation()
 {
+	if (!canPause)
+		return;
+
 	Cast<APlayerControllerBase>(GetController())->PausedGame();
 	//GameInfoUtilities::PrintToScreen("Paused");
+}
+
+void APlayerCharacterBase::ReadAnyKey_Implementation(FKey pressedKey)
+{
+	if (!IsValid(controller))
+		return;
+
+	if (KeyboardOrGamepad(pressedKey) != controllerType)
+	{
+		controllerType = KeyboardOrGamepad(pressedKey);
+		controller->OnSwapController.Broadcast(controllerType);
+	}
+}
+
+
+E_ControllerType APlayerCharacterBase::KeyboardOrGamepad(FKey pressedKey)
+{
+	if (pressedKey.IsGamepadKey())
+	{
+		return E_ControllerType::Controller;
+	}
+	if (pressedKey.IsTouch())
+	{
+		return E_ControllerType::Other;
+	}
+	else
+	{
+		return E_ControllerType::Keyboard;
+	}
 }
 
 void APlayerCharacterBase::SetSpeedByType(E_SpeedTypes speedType)

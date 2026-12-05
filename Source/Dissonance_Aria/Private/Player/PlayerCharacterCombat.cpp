@@ -196,7 +196,6 @@ void APlayerCharacterCombat::SetupPlayerInputComponent(UInputComponent* PlayerIn
 		inputComponent->BindAction(swapTuning, ETriggerEvent::Started, this, &APlayerCharacterCombat::ReadSwapTuning);
 		inputComponent->BindAction(changeLockon, ETriggerEvent::Started, this, &APlayerCharacterCombat::ReadChangeLockOn);
 		inputComponent->BindAction(changeCameraType, ETriggerEvent::Started, this, &APlayerCharacterCombat::ReadChangeCameraType);
-		PlayerInputComponent->BindKey(EKeys::AnyKey, IE_Pressed, this, &APlayerCharacterCombat::ReadAnyKey);
 	}
 }
 
@@ -326,22 +325,6 @@ void APlayerCharacterCombat::ReadChangeLockOn(const FInputActionValue& value)
 	}
 }
 
-void APlayerCharacterCombat::ReadAnyKey_Implementation(FKey pressedKey)
-{
-	ADAGameModeBase* gameModeBase = GameInfoUtilities::GetDAGameMode<ADAGameModeBase>(this);
-
-	if (combatEnd && gameModeBase)
-	{
-		gameModeBase->LoadExploration();
-	}
-
-	if (KeyboardOrGamepad(pressedKey) != controllerType)
-	{
-		controllerType = KeyboardOrGamepad(pressedKey);
-		OnSwapController.Broadcast(controllerType);
-	}
-}
-
 void APlayerCharacterCombat::ReadChangeCameraType()
 {
 	lockOn = !lockOn;
@@ -374,23 +357,19 @@ void APlayerCharacterCombat::CanPauseGame()
 
 	musicManager->OnBeat.Remove(this, "CanPauseGame");
 }
+#pragma endregion
 
-E_ControllerType APlayerCharacterCombat::KeyboardOrGamepad(FKey pressedKey)
+void APlayerCharacterCombat::ReadAnyKey_Implementation(FKey pressedKey)
 {
-	if (pressedKey.IsGamepadKey())
+	Super::ReadAnyKey_Implementation(pressedKey);
+
+	ADAGameModeBase* gameModeBase = GameInfoUtilities::GetDAGameMode<ADAGameModeBase>(this);
+
+	if (combatEnd && gameModeBase)
 	{
-		return E_ControllerType::Controller;
-	}
-	if (pressedKey.IsTouch())
-	{
-		return E_ControllerType::Other;
-	}
-	else
-	{
-		return E_ControllerType::Keyboard;
+		gameModeBase->LoadExploration();
 	}
 }
-#pragma endregion
 
 #pragma region Movement
 void APlayerCharacterCombat::Move_Implementation(const FInputActionValue& value)

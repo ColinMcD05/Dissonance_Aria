@@ -12,6 +12,8 @@ class APlayerCharacterBase;
 class UPDA_Notes;
 class UPDA_SongInfo;
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnSwapController, E_ControllerType, newController);
+
 /**
  * 
  */
@@ -73,6 +75,7 @@ public:
 	void StopMinigame();
 #pragma endregion
 
+	UFUNCTION(BlueprintCallable)
 	void CanGoBackToLevel();
 
 	void BackToLevel();
@@ -82,4 +85,7 @@ public:
 
 	UFUNCTION(BlueprintImplementableEvent, Category = "Music Minigame")
 	void SendPlayedSong(UPDA_SongInfo* playedSong);
+
+	UPROPERTY(BlueprintCallable, BlueprintAssignable)
+	FOnSwapController OnSwapController;
 };
