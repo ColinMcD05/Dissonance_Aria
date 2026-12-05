@@ -25,7 +25,6 @@ class UDodgeComponent;
 class UMusicManagerCombat;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnPlayerSetUpDone);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnSwapController, E_ControllerType, newController);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnSpecialUsage, bool, useSpecial);
 
 UCLASS()
@@ -163,9 +162,6 @@ private:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "GameStateInfo", meta = (AllowPrivateAccess = "true"))
 	bool combatEnd = false;
-
-	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "GameStateInfo", meta = (AllowPrivateAccess = "true"))
-	E_ControllerType controllerType = E_ControllerType::Keyboard;
 #pragma endregion
 protected:
 	// Called when the game starts or when spawned
@@ -184,6 +180,8 @@ public:
 
 	UFUNCTION()
 	void CombatEnded(int exp, int gold, const TArray<UPDA_InventoryPiece*>& equipment);
+
+	virtual void ReadAnyKey_Implementation(FKey pressedKey) override;
 
 #pragma region Getters
 	//Get the combat system
@@ -225,10 +223,6 @@ public:
 	//Read the change lock on input
 	void ReadChangeLockOn(const FInputActionValue& value);
 
-	//Read end combat
-	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = "Input")
-	void ReadAnyKey(FKey pressedKey);
-
 	void ReadChangeCameraType();
 
 	virtual void PauseGame_Implementation() override;
@@ -238,8 +232,6 @@ public:
 
 	virtual void Look_Implementation(const FInputActionValue& value) override;
 #pragma endregion
-
-	E_ControllerType KeyboardOrGamepad(FKey pressedKey);
 
 #pragma region Movement
 	virtual void Move_Implementation(const FInputActionValue& value) override;
@@ -321,9 +313,6 @@ void ReactToDamage(E_DamageResponse damageResponse);
 #pragma region SetUp
 	UPROPERTY(BlueprintCallable, BlueprintAssignable)
 	FOnPlayerSetUpDone OnPlayerSetUpDone;
-
-	UPROPERTY(BlueprintCallable, BlueprintAssignable)
-	FOnSwapController OnSwapController;
 
 	UPROPERTY(BlueprintCallable, BlueprintAssignable)
 	FOnSpecialUsage OnSpecialUsage;
