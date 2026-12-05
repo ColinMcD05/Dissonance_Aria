@@ -46,6 +46,9 @@ protected:
 	virtual void BeginPlay() override;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera", meta = (AllowPrivateAccess = "true"))
+	bool canPause = true;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera", meta = (AllowPrivateAccess = "true"))
 	bool useFreeCamera;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera", meta = (AllowPrivateAccess = "true"))
@@ -71,6 +74,9 @@ public:
 
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
 	void Move(const FInputActionValue& value);
+
+	UFUNCTION(BlueprintCallable)
+	void SetCanPause(bool pauseCan) { canPause = pauseCan; }
 
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
 	void Sprint();
