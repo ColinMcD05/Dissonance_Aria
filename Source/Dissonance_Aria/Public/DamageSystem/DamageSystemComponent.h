@@ -52,6 +52,10 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Sounds")
 	UFMODEvent* deathSound;
 
+
+	UPROPERTY(EditAnywhere, Category = "Sounds")
+	UFMODEvent* hitSound;
+
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;

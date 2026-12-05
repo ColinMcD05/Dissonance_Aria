@@ -71,6 +71,11 @@ bool UDamageSystemComponent::HandleIncomingDamage(FS_DamageInfo damageInfo, int&
 
 		isDead = true;
 	}
+	else
+	{
+		if (IsValid(hitSound))
+			UFMODBlueprintStatics::PlayEvent2D(this, hitSound, true);
+	}
 
 	OnTakeDamage.Broadcast(currentHealth);
 	StartIFrames();
