@@ -3,6 +3,8 @@
 
 #include "DamageSystem/DamageSystemComponent.h"
 #include "BasicFunctions/GetGameInfo.h"
+#include "FMODBlueprintStatics.h"
+#include "FMODEvent.h"
 
 // Sets default values for this component's properties
 UDamageSystemComponent::UDamageSystemComponent()
@@ -64,7 +66,28 @@ bool UDamageSystemComponent::HandleIncomingDamage(FS_DamageInfo damageInfo, int&
 
 	if (currentHealth <= 0)
 	{
+		if (IsValid(deathSound))
+		{
+			if(soundsFollow)
+				UFMODBlueprintStatics::PlayEventAtLocation(this, deathSound, GetOwner()->GetActorTransform(), true);
+
+			else
+				UFMODBlueprintStatics::PlayEvent2D(this, deathSound, true);
+		}
+
 		isDead = true;
+	}
+	else
+	{
+		if (IsValid(hitSound))
+		{
+			if(soundsFollow)
+				UFMODBlueprintStatics::PlayEventAtLocation(this, hitSound, GetOwner()->GetActorTransform(), true);
+
+
+			else
+				UFMODBlueprintStatics::PlayEvent2D(this, hitSound, true);
+		}
 	}
 
 	OnTakeDamage.Broadcast(currentHealth);

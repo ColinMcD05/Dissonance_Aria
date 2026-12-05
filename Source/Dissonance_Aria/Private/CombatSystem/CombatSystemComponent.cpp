@@ -94,6 +94,14 @@ bool UCombatSystemComponent::ReadInput()
 	{
 		ResetCombo();
 		goodAttack = false;
+
+		if (IsValid(offBeat))
+			UFMODBlueprintStatics::PlayEvent2D(this, offBeat, true);
+	}
+	else
+	{
+		if (IsValid(shout))
+			UFMODBlueprintStatics::PlayEvent2D(this, shout, true);
 	}
 
 	//Performs input
@@ -415,7 +423,11 @@ bool UCombatSystemComponent::CanUseSpecial(float cost)
 		return true;
 	}
 	else
+	{
+		if (IsValid(notEnoughBar))
+			UFMODBlueprintStatics::PlayEvent2D(this, notEnoughBar, true);
 		return false;
+	}
 }
 #pragma endregion
 

@@ -13,6 +13,8 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnHealthChange, float, newMax, flo
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnReactionChanged, E_DamageResponse, response);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnDeathStateChange, bool, newDeathState);
 
+class UFMODEvent;
+
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class DISSONANCE_ARIA_API UDamageSystemComponent : public UActorComponent
 {
@@ -46,6 +48,15 @@ private:
 	float iFrameTime = 0.001f;
 
 	FTimerHandle iFrameTimer;
+
+	UPROPERTY(EditAnywhere, Category = "Sounds")
+	bool soundsFollow;
+
+	UPROPERTY(EditAnywhere, Category = "Sounds")
+	UFMODEvent* deathSound;
+
+	UPROPERTY(EditAnywhere, Category = "Sounds")
+	UFMODEvent* hitSound;
 
 protected:
 	// Called when the game starts

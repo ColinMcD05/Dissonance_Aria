@@ -10,6 +10,8 @@
 class APlayerCharacterCombat;
 class AMusicManagerCombat;
 
+class UFMODEvent;
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnDodge, E_Directions, currentDirection);
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
@@ -42,6 +44,21 @@ private:
 	TObjectPtr<AMusicManagerCombat> musicManager;
 
 	FTimerHandle dodgeTimer;
+
+#pragma region Sounds
+	UPROPERTY(EditAnywhere, Category = "Sounds")
+	UFMODEvent* left;
+
+	UPROPERTY(EditAnywhere, Category = "Sounds")
+	UFMODEvent* right;
+
+	UPROPERTY(EditAnywhere, Category = "Sounds")
+	UFMODEvent* up;
+
+	UPROPERTY(EditAnywhere, Category = "Sounds")
+	UFMODEvent* down;
+
+#pragma endregion
 
 protected:
 	// Called when the game starts
