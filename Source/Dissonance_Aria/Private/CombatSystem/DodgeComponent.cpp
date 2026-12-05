@@ -6,6 +6,8 @@
 #include "KismetAnimationLibrary.h"
 #include "Music/MusicManagerCombat.h"
 #include "Kismet/GameplayStatics.h"
+#include "FMODBlueprintStatics.h"
+#include "FMODEvent.h"
 
 // Sets default values for this component's properties
 UDodgeComponent::UDodgeComponent()
@@ -60,15 +62,27 @@ void UDodgeComponent::StartDodge(E_Directions direction)
 	switch (direction)
 	{
 		case E_Directions::Forward:
+			if (IsValid(up))
+				UFMODBlueprintStatics::PlayEvent2D(this, up, true);
+
 			endPoint = player->GetActorForwardVector();
 			break;
 		case E_Directions::Left:
+			if (IsValid(left))
+				UFMODBlueprintStatics::PlayEvent2D(this, left, true);
+
 			endPoint = player->GetActorRightVector() * -1;
 			break;
 		case E_Directions::Backward:
+			if (IsValid(down))
+				UFMODBlueprintStatics::PlayEvent2D(this, down, true);
+
 			endPoint = player->GetActorForwardVector() * -1;
 			break;
 		case E_Directions::Right:
+			if (IsValid(right))
+				UFMODBlueprintStatics::PlayEvent2D(this, right, true);
+
 			endPoint = player->GetActorRightVector();
 			break;
 		default:
