@@ -55,7 +55,7 @@ void UInventoryComponent::GainItem(UPDA_InventoryPiece* newItem)
 		{
 			return;
 		}
-		return;
+		//return;
 	}
 
 	switch (gainedType)
@@ -156,8 +156,8 @@ void UInventoryComponent::LevelUp(FS_WeaponInfo* info, int maxLevel)
 #pragma region Equipment
 void UInventoryComponent::GainEquipment(UPDA_Equipment* newEquipment)
 {
-	inventory.AddUnique(newEquipment);
-	gainedEquipment.AddUnique(newEquipment);
+	inventory.Add(newEquipment);
+	gainedEquipment.Add(newEquipment);
 }
 
 bool UInventoryComponent::SwapEquipment(UPDA_Equipment* itemOne, UPDA_Equipment* itemTwo)
@@ -174,11 +174,11 @@ bool UInventoryComponent::SwapEquipment(UPDA_Equipment* itemOne, UPDA_Equipment*
 	{
 		if (gainedEquipment.Contains(itemOne))
 		{
-			toInventory = itemOne;
+			toEquipped = itemOne;
 		}
 		else if (equippedEquipment.Contains(itemOne))
 		{
-			toEquipped = itemOne;
+			toInventory = itemOne;
 		}
 	}
 	
@@ -186,38 +186,56 @@ bool UInventoryComponent::SwapEquipment(UPDA_Equipment* itemOne, UPDA_Equipment*
 	{
 		if (gainedEquipment.Contains(itemTwo))
 		{
-			if (toInventory == itemOne)
-				return false;
-
-			toInventory = itemTwo;
-		}
-		else if (equippedEquipment.Contains(itemTwo))
-		{
 			if (toEquipped == itemOne)
 				return false;
 
 			toEquipped = itemTwo;
 		}
+		else if (equippedEquipment.Contains(itemTwo))
+		{
+			if (toInventory == itemOne)
+				return false;
+
+			toInventory = itemTwo;
+		}
 	}
 
 	if (toEquipped == nullptr)
+	{
+		GameInfoUtilities::PrintToScreen("NoEquipped");
 		return false;
+	}
+
+	int index = -1;
+	gainedEquipment.Find(toEquipped, index);
 
 	if (toInventory != nullptr)
 	{
-		gainedEquipment.Add(toInventory);
-		inventory.Add(toInventory);
+		gainedEquipment[index] = toInventory;
 
-		equippedEquipment.RemoveSingle(toInventory);
+		inventory.Find(toEquipped, index);
+
+		inventory[index] = toInventory;
+
+		equippedEquipment.Find(toInventory, index);
 	}
+	else
+		index = -1;
 
-	if (equippedEquipment.Num() >= MAX_EQUIPMENT)
+	if (equippedEquipment.Num() > MAX_EQUIPMENT)
 		return false;
 
-	equippedEquipment.Add(toEquipped);
-	gainedEquipment.RemoveSingle(toEquipped);
-	inventory.RemoveSingle(toEquipped);
+	if (index == -1)
+	{
+		equippedEquipment.Add(toEquipped);
 
+		gainedEquipment.RemoveSingle(toEquipped);
+		inventory.RemoveSingle(toEquipped);
+	}
+	else
+	{
+		equippedEquipment[index] = toEquipped;
+	}
 	return true;
 }
 

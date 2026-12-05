@@ -131,7 +131,7 @@ public:
 	void GainEquipment(UPDA_Equipment* newEquipment);
 
 	UFUNCTION(BlueprintCallable, Category = "Equipment")
-	bool SwapEquipment(UPDA_Equipment* newlyEquipped, UPDA_Equipment* removed);
+	bool SwapEquipment(UPDA_Equipment* itemOne, UPDA_Equipment* itemTwo);
 
 	void CheckForEquipmentMults();
 #pragma endregion
