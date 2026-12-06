@@ -57,6 +57,9 @@ public:
 	TArray<UPDA_Notes*> notes;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Song")
+	UTexture2D* image;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Song")
 	UFMODEvent* song;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Song")
