@@ -48,6 +48,9 @@ private:
 
 #pragma region Songs
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
+	TArray<UPDA_SongInfo*> startingSongs;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
 	TArray<UPDA_SongInfo*> foundSongs;
 #pragma endregion
 
