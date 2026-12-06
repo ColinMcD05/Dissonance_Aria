@@ -85,7 +85,7 @@ bool UCombatSystemComponent::ReadInput()
 	GetWorld()->GetTimerManager().ClearTimer(resetComboTimer);
 
 	//Get how close to beat input was
-	float beatPosition = musicManager->GetBeatInTimeSig();
+	float beatPosition = musicManager->GetHowCloseToBeat();
 
 	int validity = CheckIfValidAttack(beatPosition);
 
@@ -116,6 +116,7 @@ bool UCombatSystemComponent::ReadInput()
 	GetWorld()->GetTimerManager().ClearTimer(resetAttackInfoTimer);
 	GetWorld()->GetTimerManager().SetTimer(resetAttackInfoTimer, this, &UCombatSystemComponent::ResetAttackInfo, resetTime);
 
+	canAttack = false;
 
 	return true;
 }
@@ -192,6 +193,7 @@ void UCombatSystemComponent::ResetOnDamage()
 
 	owner->ableToJump = true;
 
+	canAttack = true;
 	passedChargingBeats = 0;
 	isCharging = false;
 	ChangeChargeSuccess(E_ChargeSuccess::None);
@@ -487,14 +489,21 @@ void UCombatSystemComponent::DownBeat()
 	}
 
 	//Check if last attack equals the "focused" beat
-	if (lastAttackBeat == musicManager->GetFocusedBeat(preBeatLeniency, postBeatLeniency) || !canAttack)
+	if (lastAttackBeat == musicManager->GetFocusedBeat(preBeatLeniency, postBeatLeniency))
+	{
 		return;
+	}
 
-	/*if (previousDirection != E_CombatDirections::None)
+	if(!canAttack)
+		canAttack = true;
+
+	/*
+	if (previousDirection != E_CombatDirections::None)
 	{
 		//If last attack is different, set a timer to reset inputs
 		GetWorld()->GetTimerManager().SetTimer(resetAttackInfoTimer, this, &UCombatSystemComponent::ResetAttackInfo, resetTime);
-	}*/
+	}
+	*/
 
 	//Reset beat if timer is not active
 	if (!GetWorld()->GetTimerManager().IsTimerActive(resetComboTimer))
