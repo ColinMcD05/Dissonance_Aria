@@ -34,12 +34,17 @@ void AChest::BeginPlay()
 void AChest::SetUp(bool newPickedUp)
 {
 	pickedUp = newPickedUp;
+
+	if (newPickedUp)
+		startedPickedUp();
 }
 
 void AChest::Interact_Implementation(APlayerCharacterExploration* player)
 {
 	if (pickedUp || !IsValid(player) || !IsValid(item))
 		return;
+
+	player->SetInteractingObject(this, true);
 
 	pickedUp = true;
 	GameInfoUtilities::GetDAGameInstance(this)->GetInventory()->GainItem(item);
@@ -48,6 +53,9 @@ void AChest::Interact_Implementation(APlayerCharacterExploration* player)
 void AChest::StartedOverlap(UPrimitiveComponent* overlappedComponent, AActor* otherActor,
 	UPrimitiveComponent* otherComp, int32 otherBodyIndex, bool bFromSweep, const FHitResult& sweepResult)
 {
+	if (pickedUp)
+		return;
+
 	if (APlayerCharacterExploration* player = Cast<APlayerCharacterExploration>(otherActor))
 	{
 		player->SetInteractingObject(this);
@@ -57,6 +65,9 @@ void AChest::StartedOverlap(UPrimitiveComponent* overlappedComponent, AActor* ot
 void AChest::EndOverlap(UPrimitiveComponent* overlappedComponent, AActor* otherActor,
 	UPrimitiveComponent* otherComp, int32 otherBodyIndex)
 {
+	if (pickedUp)
+		return;
+
 	if (APlayerCharacterExploration* player = Cast<APlayerCharacterExploration>(otherActor))
 	{
 		player->SetInteractingObject(this, true);
