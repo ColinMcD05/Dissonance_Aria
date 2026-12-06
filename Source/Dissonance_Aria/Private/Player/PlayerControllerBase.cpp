@@ -60,7 +60,7 @@ void APlayerControllerBase::DisconnentPlayerInput(int exp, int gold, const TArra
 
 	PlayEndSequence();
 
-	UnPossess();
+	//UnPossess();
 }
 
 void APlayerControllerBase::CanGoBackToLevel()
