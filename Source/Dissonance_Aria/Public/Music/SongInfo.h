@@ -17,7 +17,8 @@ enum class E_NoteTypes : uint8
 	F UMETA(DisplayName = "F"),
 	G UMETA(DisplayName = "G"),
 	A UMETA(DisplayName = "A"),
-	B UMETA(DisplayName = "B")
+	B UMETA(DisplayName = "B"),
+	B1 UMETA(DisplayName = "B1")
 };
 
 UCLASS()
