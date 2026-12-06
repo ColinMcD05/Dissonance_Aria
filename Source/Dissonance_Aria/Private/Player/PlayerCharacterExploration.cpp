@@ -51,6 +51,9 @@ void APlayerCharacterExploration::SetupPlayerInputComponent(class UInputComponen
 		inputComponent->BindAction(startSongInput, ETriggerEvent::Completed, this, &APlayerCharacterExploration::MinigameStopped);
 		inputComponent->BindAction(performSongInput, ETriggerEvent::Started, this, &APlayerCharacterExploration::PerformSong);
 
+		inputComponent->BindAction(modifySongInput, ETriggerEvent::Started, this, &APlayerCharacterExploration::ModifySongOn);
+		inputComponent->BindAction(modifySongInput, ETriggerEvent::Completed, this, &APlayerCharacterExploration::ModifySongOff);
+
 		controller = Cast<APlayerControllerBase>(Controller);
 	}
 }
@@ -224,7 +227,7 @@ void APlayerCharacterExploration::PerformSong(const FInputActionValue& value)
 	if(!performingMinigame)
 		return;
 
-	const int input = value.Get<float>();
+	const int input = value.Get<float>() + songModifier;
 
 	UPDA_Notes* inputNotes = GetNoteFromInput(input);
 
@@ -279,6 +282,16 @@ void APlayerCharacterExploration::PerformSong(const FInputActionValue& value)
 
 		GetWorld()->GetTimerManager().SetTimer(minigameDoneTimer, this, &APlayerCharacterExploration::MinigameDone, waitTime);
 	}
+}
+
+void APlayerCharacterExploration::ModifySongOn()
+{
+	songModifier = 4;
+}
+
+void APlayerCharacterExploration::ModifySongOff()
+{
+	songModifier = 0;
 }
 
 void APlayerCharacterExploration::MinigameDone()
