@@ -352,7 +352,7 @@ void UCombatSystemComponent::StopCharge()
 void UCombatSystemComponent::ChargeAttack()
 {
 	ChangeChargeSuccess(E_ChargeSuccess::Success);
-	GameInfoUtilities::PrintToScreen(FString::FromInt(passedChargingBeats));
+	//GameInfoUtilities::PrintToScreen(FString::FromInt(passedChargingBeats));
 }
 
 void UCombatSystemComponent::ChargeFlubbed()
@@ -411,7 +411,7 @@ void UCombatSystemComponent::ChangeChargeSuccess(E_ChargeSuccess newSuccess)
 
 bool UCombatSystemComponent::CanUseSpecial(float cost)
 {
-	GameInfoUtilities::PrintToScreen(FString::Format(TEXT("{0}: {1}"), { cost, comboBar }));
+	//GameInfoUtilities::PrintToScreen(FString::Format(TEXT("{0}: {1}"), { cost, comboBar }));
 
 	if (cost <= comboBar)
 	{
