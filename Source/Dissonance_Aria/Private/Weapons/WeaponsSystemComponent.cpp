@@ -68,6 +68,21 @@ void UWeaponsSystemComponent::SpawnWeapons(UInventoryComponent* inventory, APlay
 }
 #pragma endregion
 
+void UWeaponsSystemComponent::CombatEntered(UInventoryComponent* inventory)
+{
+	if (!IsValid(inventory))
+		return;
+
+	//Setup Tunings
+	equippedTunings = inventory->GetEquippedTunings();
+	currentTuning = baseTuning;
+	OnChangeMusic.Broadcast(static_cast<int8>(currentTuning->genre));
+	GiveTuningInfo();
+
+	GetWorld()->GetTimerManager().SetTimer(swapTuningTimer, this, &UWeaponsSystemComponent::ResetCanSwapTuning, 3, false);
+	player->UpdateWalkSpeeds(currentHeldWeapon->GetStats().speeds);
+}
+
 #pragma region Tuning
 //Swap weapon tunings
 void UWeaponsSystemComponent::SwapTunings(int tuning)
