@@ -119,4 +119,7 @@ public:
 	void ReadAnyKey(FKey pressedKey);
 
 	E_ControllerType KeyboardOrGamepad(FKey pressedKey);
+
+	UFUNCTION(BlueprintCallable)
+	void CanMove(bool newMovement) { canReadInput = newMovement; }
 };
