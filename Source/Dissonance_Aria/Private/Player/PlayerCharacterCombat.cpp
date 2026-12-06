@@ -148,6 +148,11 @@ void APlayerCharacterCombat::CombatStarted_Implementation()
 	{
 		damageSystem->OnDeathStateChange.Broadcast(false);
 	}
+
+	if (IsValid(weaponsSystem))
+	{
+		weaponsSystem->CombatEntered(GameInfoUtilities::GetDAGameInstance(this)->GetInventory());
+	}
 }
 
 void APlayerCharacterCombat::SetMusicManager()

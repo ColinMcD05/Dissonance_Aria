@@ -114,11 +114,10 @@ void UInventoryComponent::GainTuning(UPDA_Tuning* newTuning)
 			if (equippedTunings[i]->itemType == E_ItemType::None)
 			{
 				equippedTunings[i] = newTuning;
-				return;
+				break;
 			}
 		}
 
-		allTunings.AddUnique(newTuning);
 		inventory.AddUnique(newTuning);
 	}
 }

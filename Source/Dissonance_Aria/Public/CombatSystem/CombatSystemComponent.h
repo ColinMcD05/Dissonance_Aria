@@ -75,7 +75,7 @@ private:
 	float postBeatLeniency = 0.25f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat", meta = (AllowPrivateAccess = "true", ClampMin = "0", ClampMax = "0.2"))
-	float resetTime = 0.1f;
+	float resetTime = 0.3f;
 
 	E_CombatDirections previousDirection = E_CombatDirections::None;
 
@@ -103,7 +103,7 @@ private:
 	float comboBar = 0;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combo", meta = (AllowPrivateAccess = "true", ClampMin = "0", ClampMax = "0.1"))
-	float baseBarFill = 0.025f;
+	float baseBarFill = 0.05f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combo", meta = (AllowPrivateAccess = "true"))
 	int maxBarMult = 5;

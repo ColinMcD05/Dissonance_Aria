@@ -70,6 +70,8 @@ public:
 
 	UFUNCTION(BlueprintCallable, BlueprintPure)
 	int GetBeatInTimeSig();
+
+	int GetBeatInTimeSig(float preBeat, float postBeat);
 #pragma endregion
 
 #pragma region Music
