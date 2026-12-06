@@ -94,9 +94,6 @@ bool UCombatSystemComponent::ReadInput()
 	{
 		ResetCombo();
 		goodAttack = false;
-
-		if (IsValid(offBeat))
-			UFMODBlueprintStatics::PlayEvent2D(this, offBeat, true);
 	}
 	else
 	{
