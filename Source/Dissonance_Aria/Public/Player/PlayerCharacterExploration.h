@@ -130,6 +130,9 @@ public:
 
 	void MinigameDone();
 
+	UFUNCTION(BlueprintImplementableEvent, Category = "Music Minigame")
+	void MinigameStateSwapped(bool state);
+
 	void PerformSong(const FInputActionValue& value);
 
 	UFUNCTION(BlueprintImplementableEvent, Category = "Music Minigame")

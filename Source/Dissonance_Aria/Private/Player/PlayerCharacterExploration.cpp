@@ -208,6 +208,8 @@ void APlayerCharacterExploration::MinigameStarted()
 	performingMinigame = true;
 	canReadInput = false;
 	controller->StartMinigame();
+
+	MinigameStateSwapped(true);
 }
 
 void APlayerCharacterExploration::MinigameStopped()
@@ -220,6 +222,8 @@ void APlayerCharacterExploration::MinigameStopped()
 	performingMinigame = false;
 	canReadInput = true;
 	controller->StopMinigame();
+
+	MinigameStateSwapped(false);
 }
 
 void APlayerCharacterExploration::PerformSong(const FInputActionValue& value)
