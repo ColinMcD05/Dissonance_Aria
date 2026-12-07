@@ -31,6 +31,8 @@ void UInventoryComponent::SettingInventory()
 	expMult = 1;
 	goldMult = 1;
 
+	foundSongs = startingSongs;
+
 	inventory.Append(startingTunings);
 	inventory.Append(foundSongs);
 	inventory.Append(gainedEquipment);
@@ -318,6 +320,13 @@ void UInventoryComponent::ResetInventory()
 	equippedTunings.Empty();
 	allTunings.Empty();
 
+	inventory.Empty();
+
+	gainedEquipment.Empty();
+	equippedEquipment.Empty();
+
+	foundSongs = startingSongs;
+
 	for (int i = 0; i < startingTunings.Num(); i++)
 	{
 		if (i < MAX_TUNING_AMOUNT)
@@ -330,9 +339,14 @@ void UInventoryComponent::ResetInventory()
 		}
 	}
 
+	inventory.Append(equippedTunings);
+	inventory.Append(foundSongs);
+
 	weapon.exp.currentExperience = 0;
 	weapon.exp.storedExperience = 0;
 	weapon.level = 1;
+
+	gold = 0;
 }
 
 FS_InventorySave UInventoryComponent::SaveInventory()
