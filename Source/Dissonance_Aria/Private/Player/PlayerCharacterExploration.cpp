@@ -210,6 +210,7 @@ void APlayerCharacterExploration::MinigameStarted()
 	controller->StartMinigame();
 
 	MinigameStateSwapped(true);
+	OnPerformMinigame.Broadcast(true);
 }
 
 void APlayerCharacterExploration::MinigameStopped()
@@ -224,6 +225,7 @@ void APlayerCharacterExploration::MinigameStopped()
 	controller->StopMinigame();
 
 	MinigameStateSwapped(false);
+	OnPerformMinigame.Broadcast(false);
 }
 
 void APlayerCharacterExploration::PerformSong(const FInputActionValue& value)

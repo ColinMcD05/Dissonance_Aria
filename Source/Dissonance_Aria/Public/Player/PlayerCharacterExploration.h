@@ -17,6 +17,7 @@ class APlayerControllerBase;
 #define MAX_NOTES 6
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnChangeMusicPlaying, bool, isPlaying);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPerformMinigame, bool, performed);
 
 /**
  * 
@@ -153,5 +154,8 @@ public:
 #pragma region Delegates
 	UPROPERTY(BlueprintAssignable)
 	FOnChangeMusicPlaying OnChangeMusicPlaying;
+
+	UPROPERTY(BlueprintAssignable)
+	FOnPerformMinigame OnPerformMinigame;
 #pragma endregion
 };
