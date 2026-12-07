@@ -47,6 +47,7 @@ private:
 #pragma endregion
 
 #pragma region Input Checks
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat", meta = (AllowPrivateAccess = "true"))
 	bool canAttack = true;
 
 	bool canReadInput = true;
@@ -93,6 +94,9 @@ private:
 	int passedChargingBeats = 0;
 
 	E_ChargeSuccess chargeSuccess;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat", meta = (AllowPrivateAccess = "true"))
+	bool animationDone;
 #pragma endregion
 
 #pragma region Combo
@@ -218,6 +222,7 @@ public:
 
 #pragma region Attack
 	//Resets all attack info
+	UFUNCTION(BlueprintCallable)
 	void ResetAttackInfo();
 
 	//Returns if player is able to attack

@@ -159,6 +159,11 @@ void APlayerCharacterCombat::SetMusicManager()
 {
 	musicManager = Cast<AMusicManagerCombat>(UGameplayStatics::GetActorOfClass(this, AMusicManagerCombat::StaticClass()));
 
+	if (!IsValid(musicManager))
+	{
+		GetWorld()->GetTimerManager().SetTimerForNextTick(this, &APlayerCharacterCombat::SetMusicManager);
+	}
+
 	if (combatSystem)
 		combatSystem->SetUp(musicManager);
 
