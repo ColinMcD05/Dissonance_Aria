@@ -207,7 +207,15 @@ void APlayerCharacterExploration::MinigameStarted()
 	notes.Empty();
 	performingMinigame = true;
 	canReadInput = false;
-	controller->StartMinigame();
+
+	UPDA_SongInfo* song = nullptr;
+
+	if(IsValid(currentMinigame))
+	{
+		song = currentMinigame->GetAttachedSong();
+	}
+
+	controller->StartMinigame(song);
 
 	MinigameStateSwapped(true);
 	OnPerformMinigame.Broadcast(true);

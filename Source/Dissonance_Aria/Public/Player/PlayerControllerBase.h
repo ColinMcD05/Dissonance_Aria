@@ -73,7 +73,7 @@ public:
 
 #pragma region Music Minigame
 	UFUNCTION(BlueprintImplementableEvent)
-	void StartMinigame();
+	void StartMinigame(UPDA_SongInfo* interactingSong);
 
 	UFUNCTION(BlueprintImplementableEvent)
 	void StopMinigame();
