@@ -94,9 +94,6 @@ bool UCombatSystemComponent::ReadInput()
 	{
 		ResetCombo();
 		goodAttack = false;
-
-		if (IsValid(offBeat))
-			UFMODBlueprintStatics::PlayEvent2D(this, offBeat, true);
 	}
 	else
 	{
@@ -434,7 +431,12 @@ bool UCombatSystemComponent::CanUseSpecial(float cost)
 #pragma region Combos
 void UCombatSystemComponent::RaiseBar(float raiseAmount)
 {
-	bool notFull = comboBar == 1;
+	bool notFull = true;
+	if (comboBar == 1)
+	{
+		notFull = false;
+	}
+	
 
 	comboBar = FMath::Clamp(comboBar + raiseAmount, 0, 1);
 	OnComboBarChange.Broadcast(comboBar);

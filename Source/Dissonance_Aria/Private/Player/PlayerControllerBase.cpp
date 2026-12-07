@@ -57,6 +57,9 @@ void APlayerControllerBase::DisconnentPlayerInput(int exp, int gold, const TArra
 	{
 		subsystem->RemoveMappingContext(combatMapping);
 	}
+
+	PlayEndSequence();
+
 	UnPossess();
 }
 

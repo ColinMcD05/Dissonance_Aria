@@ -52,6 +52,9 @@ private:
 	UInputAction* startSongInput;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Inputs", meta = (AllowPrivateAccess = "true"))
+	UInputAction* modifySongInput;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Inputs", meta = (AllowPrivateAccess = "true"))
 	UInputAction* performSongInput;
 #pragma endregion
 
@@ -74,6 +77,8 @@ private:
 #pragma region Dialogue
 	bool inDialogue;
 #pragma endregion
+
+	int songModifier = 0;
 
 protected:
 	virtual void BeginPlay() override;
@@ -126,6 +131,10 @@ public:
 
 	UFUNCTION(BlueprintImplementableEvent, Category = "Music Minigame")
 	UPDA_Notes* GetNoteFromInput(int input);
+
+	void ModifySongOn();
+
+	void ModifySongOff();
 
 	void SetCurrentMinigame(AFogMinigame* newMinigame) { currentMinigame = newMinigame; }
 #pragma endregion

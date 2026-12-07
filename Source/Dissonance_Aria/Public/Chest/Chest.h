@@ -42,6 +42,8 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "SetUp")
 	void SetUp(bool newPickedUp);
 
+	UFUNCTION(BlueprintImplementableEvent, Category = "SetUp")
+	void startedPickedUp();
 #pragma region Overlap
 	UFUNCTION()
 	void StartedOverlap(UPrimitiveComponent* overlappedComponent, AActor* otherActor,

@@ -51,6 +51,7 @@ public:
 	void PausedGame();
 
 	//Set the current camera
+	UFUNCTION(BlueprintCallable)
 	void SetCurrentCamera(UCameraComponent* newCamera);
 
 #pragma region Setup and down Combat Character
@@ -66,6 +67,9 @@ public:
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = "Death")
 	void PlayerDeath();
 #pragma endregion
+
+	UFUNCTION(BlueprintImplementableEvent)
+	void PlayEndSequence();
 
 #pragma region Music Minigame
 	UFUNCTION(BlueprintImplementableEvent)
