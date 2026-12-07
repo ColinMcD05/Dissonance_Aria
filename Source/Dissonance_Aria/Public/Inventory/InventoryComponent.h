@@ -106,6 +106,9 @@ public:
 	void RemoveItem(UPDA_InventoryPiece* lostItem);
 #pragma endregion
 
+	UFUNCTION(BlueprintCallable, BlueprintPure, Category = "Inventory")
+	int GetLevel() { return weapon.exp.currentExperience; }
+
 #pragma region Weapon and Tunings
 	void UpdateWeaponInfo(FS_WeaponInfo updatedInfo, int maxLevel);
 

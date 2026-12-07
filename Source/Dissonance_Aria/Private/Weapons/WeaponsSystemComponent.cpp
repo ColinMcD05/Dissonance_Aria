@@ -65,6 +65,8 @@ void UWeaponsSystemComponent::SpawnWeapons(UInventoryComponent* inventory, APlay
 	GiveTuningInfo();
 
 	GetWorld()->GetTimerManager().SetTimer(swapTuningTimer, this, &UWeaponsSystemComponent::ResetCanSwapTuning, 3, false);
+
+	inventory->GetInventory().AddUnique(baseTuning);
 }
 #pragma endregion
 
