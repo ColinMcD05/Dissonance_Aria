@@ -108,6 +108,9 @@ public:
 	void ChangeInteractingUI(bool on);
 #pragma endregion
 
+	UFUNCTION(BlueprintCallable, BlueprintImplementableEvent, Category = "Interact")
+	void OpenCutscene();
+
 #pragma region Camera
 	//Set current camera
 	UFUNCTION(BlueprintCallable)
