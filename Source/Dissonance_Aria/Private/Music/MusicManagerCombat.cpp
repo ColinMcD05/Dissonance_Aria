@@ -129,7 +129,7 @@ int AMusicManagerCombat::GetFocusedBeat(float preBeat, float postBeat)
 {
 	float howClose = GetHowCloseToBeat();
 
-	if (howClose > postBeat + 0.05)
+	if (howClose > 0.5)
 	{
 		return currentBeat + 1;
 	}
@@ -140,6 +140,13 @@ int AMusicManagerCombat::GetFocusedBeat(float preBeat, float postBeat)
 int AMusicManagerCombat::GetBeatInTimeSig()
 {
 	return (FMath::RoundToInt(GetPositionOfBeat()) % 4) + 1;
+}
+
+int AMusicManagerCombat::GetBeatInTimeSig(float preBeat, float postBeat)
+{
+	int focused = GetFocusedBeat(preBeat, postBeat);
+
+	return (focused % 4) + 1;
 }
 #pragma endregion
 
@@ -152,7 +159,7 @@ void AMusicManagerCombat::OnDownBeat(int bar, int beat, int position, float temp
 
 	if (beat == 1)
 	{
-		GameInfoUtilities::PrintToScreen("1");
+		//GameInfoUtilities::PrintToScreen("1");
 		OnMeasureStart.Broadcast();
 	}
 

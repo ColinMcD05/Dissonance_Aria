@@ -22,7 +22,7 @@ class DISSONANCE_ARIA_API UDamageSystemComponent : public UActorComponent
 
 private:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health", meta = (AllowPrivateAccess = "true"))
-	float currentHealth = maxHealth;
+	int currentHealth = maxHealth;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health", meta = (AllowPrivateAccess = "true"))
 	bool isDead = false;
@@ -65,7 +65,7 @@ protected:
 public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Stats")
-	float maxHealth = 100;
+	int maxHealth = 100;
 
 	// Sets default values for this component's properties
 	UDamageSystemComponent();

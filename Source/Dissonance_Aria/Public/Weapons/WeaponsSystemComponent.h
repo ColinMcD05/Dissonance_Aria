@@ -86,6 +86,8 @@ public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
+	void CombatEntered(UInventoryComponent* inventory);
+
 #pragma region Weapons
 	//Spawn and initialize weapon
 	void SpawnWeapons(UInventoryComponent* inventory, APlayerCharacterCombat* player);

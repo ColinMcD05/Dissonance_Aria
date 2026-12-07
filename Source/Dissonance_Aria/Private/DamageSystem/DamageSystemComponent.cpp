@@ -62,7 +62,7 @@ bool UDamageSystemComponent::HandleIncomingDamage(FS_DamageInfo damageInfo, int&
 
 	damageAmount = damageTaken;
 
-	currentHealth = FMath::Clamp(currentHealth - damageTaken, 0.0f, maxHealth);
+	currentHealth = FMath::RoundToInt(FMath::Clamp(currentHealth - damageTaken, 0.0f, maxHealth));
 
 	if (currentHealth <= 0)
 	{

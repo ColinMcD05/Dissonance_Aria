@@ -46,7 +46,7 @@ void UCombatSystemComponent::SetUp(AMusicManagerCombat* music)
 		musicManager->OnBeat.AddUniqueDynamic(this, &UCombatSystemComponent::DownBeat);
 	}
 
-	comboBar = 1;
+	comboBar = 0;
 	combo = 0;
 	OnComboChange.Broadcast(combo);
 	OnComboBarChange.Broadcast(comboBar);
@@ -67,6 +67,11 @@ void UCombatSystemComponent::TearDown()
 //Reads player input
 bool UCombatSystemComponent::ReadInput()
 {
+	if (!IsValid(musicManager))
+	{
+		GameInfoUtilities::PrintToScreen("Error: No Music Manager");
+	}
+
 	goodAttack = true;
 
 	if (!canReadInput || !canAttack)
@@ -80,7 +85,7 @@ bool UCombatSystemComponent::ReadInput()
 	GetWorld()->GetTimerManager().ClearTimer(resetComboTimer);
 
 	//Get how close to beat input was
-	float beatPosition = musicManager->GetHowCloseToBeat();
+	float beatPosition = musicManager->GetBeatInTimeSig();
 
 	int validity = CheckIfValidAttack(beatPosition);
 
@@ -109,6 +114,8 @@ bool UCombatSystemComponent::ReadInput()
 	GetWorld()->GetTimerManager().SetTimer(readInputTimer, this, &UCombatSystemComponent::ResetReadInputs, 0.01f);
 
 	GetWorld()->GetTimerManager().ClearTimer(resetAttackInfoTimer);
+	GetWorld()->GetTimerManager().SetTimer(resetAttackInfoTimer, this, &UCombatSystemComponent::ResetAttackInfo, resetTime);
+
 
 	return true;
 }
@@ -119,7 +126,9 @@ void UCombatSystemComponent::PerformInput()
 	if (!IsValid(musicManager))
 		return;
 
-	int beatPosition = musicManager->GetBeatInTimeSig();
+	int beatPosition = musicManager->GetBeatInTimeSig(preBeatLeniency, postBeatLeniency);
+
+	GameInfoUtilities::PrintToScreen(FString::FromInt(beatPosition));
 
 	//Perform new combat directions
 	switch (beatPosition)
@@ -142,7 +151,8 @@ void UCombatSystemComponent::PerformInput()
 
 	UFMODBlueprintStatics::PlayEvent2D(this, attackSFX, true);
 
-	combo++;
+	if(goodAttack)
+		combo++;
 
 	if(combo < 5)
 		UFMODBlueprintStatics::PlayEvent2D(this, comboSFX, true);
@@ -480,11 +490,11 @@ void UCombatSystemComponent::DownBeat()
 	if (lastAttackBeat == musicManager->GetFocusedBeat(preBeatLeniency, postBeatLeniency) || !canAttack)
 		return;
 
-	if (previousDirection != E_CombatDirections::None)
+	/*if (previousDirection != E_CombatDirections::None)
 	{
 		//If last attack is different, set a timer to reset inputs
 		GetWorld()->GetTimerManager().SetTimer(resetAttackInfoTimer, this, &UCombatSystemComponent::ResetAttackInfo, resetTime);
-	}
+	}*/
 
 	//Reset beat if timer is not active
 	if (!GetWorld()->GetTimerManager().IsTimerActive(resetComboTimer))
