@@ -70,6 +70,7 @@ bool UCombatSystemComponent::ReadInput()
 	if (!IsValid(musicManager))
 	{
 		GameInfoUtilities::PrintToScreen("Error: No Music Manager");
+		return false;
 	}
 
 	goodAttack = true;
@@ -203,7 +204,7 @@ void UCombatSystemComponent::ResetOnDamage()
 int UCombatSystemComponent::CheckIfValidAttack(float beatPosition)
 {
 	//Check if music manager exits
-	if (musicManager == nullptr)
+	if (!IsValid(musicManager))
 		return NO_ATTACK;
 
 	//If currently has attacked this beat, do not allow another attack
