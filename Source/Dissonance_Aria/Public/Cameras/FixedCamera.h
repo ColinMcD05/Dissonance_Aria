@@ -26,6 +26,7 @@ public:
 	// Sets default values for this actor's properties
 	AFixedCamera();
 
+	UFUNCTION(BlueprintCallable, BlueprintPure)
 	UCameraComponent* GetCamera() { return camera; }
 
 	UFUNCTION(BlueprintCallable)
