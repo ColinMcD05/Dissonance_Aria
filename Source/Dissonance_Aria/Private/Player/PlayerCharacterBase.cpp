@@ -126,6 +126,11 @@ void APlayerCharacterBase::ReadAnyKey_Implementation(FKey pressedKey)
 		controllerType = KeyboardOrGamepad(pressedKey);
 		controller->OnSwapController.Broadcast(controllerType);
 	}
+	else
+	{
+		controllerType = KeyboardOrGamepad(pressedKey);
+		controller->OnSwapController.Broadcast(controllerType);
+	}
 }
 
 
