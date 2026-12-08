@@ -46,6 +46,10 @@ void UCombatSystemComponent::SetUp(AMusicManagerCombat* music)
 		musicManager->OnBeat.AddUniqueDynamic(this, &UCombatSystemComponent::DownBeat);
 	}
 
+
+	isCharging = false;
+	canCharge = true;
+
 	comboBar = 0;
 	combo = 0;
 	OnComboChange.Broadcast(combo);
