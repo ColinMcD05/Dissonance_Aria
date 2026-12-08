@@ -316,6 +316,8 @@ bool UCombatSystemComponent::StartCharge()
 	canAttack = false;
 	lastAttackBeat = musicManager->GetFocusedBeat(preBeatLeniency, postBeatLeniency);
 
+	goodAttack = true;
+
 	passedChargingBeats = 0;
 	canCharge = false;
 	Charge();
