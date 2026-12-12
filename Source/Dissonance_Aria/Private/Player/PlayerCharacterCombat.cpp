@@ -115,7 +115,8 @@ void APlayerCharacterCombat::BeginPlay()
 #pragma region Combat Setup
 void APlayerCharacterCombat::UpdateHealth(int weaponHealth)
 {
-	if (!damageSystem) return;
+	if (!IsValid(damageSystem)) 
+		return;
 
 	damageSystem->SetMaxHealthAndCurrent(weaponHealth + healthIncrease);
 }
@@ -175,11 +176,6 @@ void APlayerCharacterCombat::SetMusicManager()
 		//GameInfoUtilities::PrintToScreen("Added");
 
 		musicManager->OnBeat.AddUniqueDynamic(this, &APlayerCharacterCombat::CanPauseGame);
-	}
-
-	if (IsValid(weaponsSystem))
-	{
-		weaponsSystem->SwapTunings(-1);
 	}
 }
 #pragma endregion
@@ -305,7 +301,7 @@ void APlayerCharacterCombat::ReadSwapTuning(const FInputActionValue& value)
 	if (!canReadInput)
 		return;
 
-	float inputValue = value.Get<float>() - 2;
+	float inputValue = value.Get<float>() - 1;
 
 	TArray<E_QTEInput> qteInputs;
 
@@ -503,9 +499,9 @@ void APlayerCharacterCombat::ResetIsCharging()
 	isCharging = false;
 }
 
-void APlayerCharacterCombat::ChargeAttack(E_ChargeSuccess success, int chargeCount)
+void APlayerCharacterCombat::ChargeAttack(E_ChargeState success, int chargeCount)
 {
-	if (IsValid(weaponsSystem) && success == E_ChargeSuccess::Success)
+	if (IsValid(weaponsSystem) && success == E_ChargeState::Success)
 	{
 		weaponsSystem->GetCurrentHeldWeapon()->StartSphereTrace(true, chargeCount);
 		canDodge = false;

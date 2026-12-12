@@ -114,7 +114,7 @@ void UDamageSystemComponent::HandleIncomingHeal(float healPercent, AActor* heale
 
 void UDamageSystemComponent::SetMaxHealthAndCurrent(int newMaxHealth)
 {
-	float percentage = currentHealth/maxHealth;
+	float percentage = maxHealth > 0 ? currentHealth / maxHealth : 1;
 
 	maxHealth = newMaxHealth;
 	currentHealth = FMath::Clamp(maxHealth * percentage, 0, maxHealth);

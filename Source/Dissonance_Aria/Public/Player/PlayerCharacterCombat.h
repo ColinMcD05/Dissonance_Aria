@@ -278,7 +278,7 @@ public:
 	void ResetIsCharging();
 
 	UFUNCTION()
-	void ChargeAttack(E_ChargeSuccess success, int chargeCount);
+	void ChargeAttack(E_ChargeState success, int chargeCount);
 
 	UFUNCTION(BlueprintCallable, Category = "Components")
 	void ChargeAnimationDone();

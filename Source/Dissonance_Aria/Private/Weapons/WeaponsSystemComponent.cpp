@@ -56,17 +56,6 @@ void UWeaponsSystemComponent::SpawnWeapons(UInventoryComponent* inventory, APlay
 			player->UpdateWalkSpeeds(currentHeldWeapon->GetStats().speeds);
 		}
 	}
-
-	//Setup Tunings
-	equippedTunings = inventory->GetEquippedTunings();
-
-	currentTuning = baseTuning;
-	OnChangeMusic.Broadcast(static_cast<int8>(currentTuning->genre));
-	GiveTuningInfo();
-
-	GetWorld()->GetTimerManager().SetTimer(swapTuningTimer, this, &UWeaponsSystemComponent::ResetCanSwapTuning, 3, false);
-
-	inventory->GetInventory().AddUnique(baseTuning);
 }
 #pragma endregion
 
@@ -75,28 +64,30 @@ void UWeaponsSystemComponent::CombatEntered(UInventoryComponent* inventory)
 	if (!IsValid(inventory))
 		return;
 
+	FS_WeaponInfo* weaponOne = inventory->GetWeapon();
+
 	//Setup Tunings
 	equippedTunings = inventory->GetEquippedTunings();
-	currentTuning = baseTuning;
+
+	if (equippedTunings.Num() > 0)
+	{
+		currentTuning = equippedTunings[0];
+	}
+
 	OnChangeMusic.Broadcast(static_cast<int8>(currentTuning->genre));
 	GiveTuningInfo();
 
 	GetWorld()->GetTimerManager().SetTimer(swapTuningTimer, this, &UWeaponsSystemComponent::ResetCanSwapTuning, 3, false);
 	player->UpdateWalkSpeeds(currentHeldWeapon->GetStats().speeds);
+
+	SwapTunings(0);
 }
 
 #pragma region Tuning
 //Swap weapon tunings
 void UWeaponsSystemComponent::SwapTunings(int tuning)
 {
-	if (tuning == -1)
-	{
-		currentTuning = baseTuning;
-	}
-	else
-	{
-		currentTuning = equippedTunings[tuning];
-	}
+	currentTuning = equippedTunings[tuning];
 
 	//GameInfoUtilities::PrintToScreen(FString::SanitizeFloat(static_cast<int8>(currentTuning->genre)));
 	//GameInfoUtilities::PrintToScreen(currentTuning->name);
@@ -106,26 +97,18 @@ void UWeaponsSystemComponent::SwapTunings(int tuning)
 	GiveTuningInfo();
 
 	canSwapTuning = false;
-	GetWorld()->GetTimerManager().SetTimer(swapTuningTimer, this, &UWeaponsSystemComponent::ResetCanSwapTuning, 1, false);
+	GetWorld()->GetTimerManager().SetTimer(swapTuningTimer, this, &UWeaponsSystemComponent::ResetCanSwapTuning, tuningResetTime, false);
 }
 
 //Check if can tune. -1 return to basic tuning. -2 no tuning
 int UWeaponsSystemComponent::CanTune(int tuning, TArray<E_QTEInput>& qteInputs)
 {
-	if (!canSwapTuning || equippedTunings.Num() <= tuning || tuning < -1)
-		return -2;
-
-	if (tuning < 0)
-	{
-		if (currentTuning == baseTuning)
-			return -2;
-
-		qteInputs = baseTuning->qteInputs;
+	if (!canSwapTuning || equippedTunings.Num() <= tuning || tuning < 0)
 		return -1;
-	}
+
 	if (currentTuning == equippedTunings[tuning] || equippedTunings[tuning]->genre == E_Genre::None)
 	{
-		return -2;
+		return -1;
 	}
 
 	qteInputs = equippedTunings[tuning]->qteInputs;
@@ -140,8 +123,11 @@ void UWeaponsSystemComponent::GiveTuningInfo()
 
 	currentHeldWeapon->ChangeWeaponStats(stats);
 
+	if (!IsValid(player))
+		return;
+
 	player->UpdateHealth(stats->maxHP);
-	player->UpdateWalkSpeeds(stats->speeds);
+	//player->UpdateWalkSpeeds(stats->speeds);
 }
 #pragma endregion
 
