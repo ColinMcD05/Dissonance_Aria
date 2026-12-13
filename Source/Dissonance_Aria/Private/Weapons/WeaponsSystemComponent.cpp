@@ -66,6 +66,11 @@ void UWeaponsSystemComponent::CombatEntered(UInventoryComponent* inventory)
 
 	FS_WeaponInfo* weaponOne = inventory->GetWeapon();
 
+	if (weaponOne && IsValid(currentHeldWeapon))
+	{
+		currentHeldWeapon->SetWeaponInfo(*weaponOne);
+	}
+
 	//Setup Tunings
 	equippedTunings = inventory->GetEquippedTunings();
 

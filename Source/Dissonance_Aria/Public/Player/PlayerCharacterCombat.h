@@ -78,7 +78,7 @@ private:
 	UWeaponsSystemComponent* weaponsSystem;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
-	UDamageSystemComponent* damageSystem;
+	TObjectPtr<UDamageSystemComponent> damageSystem;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	AWeaponActor* weapon;
