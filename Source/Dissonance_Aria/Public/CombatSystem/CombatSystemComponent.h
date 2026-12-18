@@ -20,9 +20,20 @@ class UFMODEvent;
 
 #pragma region Enums
 UENUM(BlueprintType)
-enum class E_ChargeSuccess : uint8
+enum class E_CombatState : uint8
 {
-	None UMETA(DisplayName = "None"),
+	Normal UMETA(DisplayName = "Normal"),
+	Attack UMETA(DisplayName = "Attack"),
+	Charge UMETA(DisplayName = "Charge"),
+	Dodge UMETA(DisplayName = "Dodge"),
+	Special UMETA(DisplayName = "Special")
+};
+
+UENUM(BlueprintType)
+enum class E_ChargeState : uint8
+{
+	NotCharged UMETA(DisplayName = "None"),
+	Charging UMETA(DisplayName = "Charging"),
 	Success UMETA(DisplayName = "Success"),
 	Flubbed UMETA(DisplayName = "Flubbed"),
 	Failed UMETA(DisplayName = "Failed")
@@ -32,7 +43,7 @@ enum class E_ChargeSuccess : uint8
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnComboDrop);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnComboChange, int, currentCombo);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnComboBarChange, float, comboBar);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnChargeSuccessChange, E_ChargeSuccess, newSuccess, int, chargeCount);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnChargeSuccessChange, E_ChargeState, newSuccess, int, chargeCount);
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class DISSONANCE_ARIA_API UCombatSystemComponent : public UActorComponent
@@ -41,9 +52,9 @@ class DISSONANCE_ARIA_API UCombatSystemComponent : public UActorComponent
 
 private:
 #pragma region References
-	APlayerCharacterCombat* owner;
+	TObjectPtr<APlayerCharacterCombat> owner;
 
-	UWorld* world;
+	TObjectPtr<UWorld> world;
 #pragma endregion
 
 #pragma region Input Checks
@@ -93,7 +104,7 @@ private:
 
 	int passedChargingBeats = 0;
 
-	E_ChargeSuccess chargeSuccess;
+	E_ChargeState chargeSuccess;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat", meta = (AllowPrivateAccess = "true"))
 	bool animationDone;
@@ -254,7 +265,7 @@ public:
 	void CanChargeAgain() { canCharge = true; }
 
 	UFUNCTION(BlueprintCallable, Category = "Charge")
-	void ChangeChargeSuccess(E_ChargeSuccess newSuccess);
+	void ChangeChargeSuccess(E_ChargeState newSuccess);
 
 	bool CanUseSpecial(float cost);
 #pragma endregion
