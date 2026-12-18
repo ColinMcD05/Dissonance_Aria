@@ -12,7 +12,7 @@
 
 class UPDA_Equipment;
 
-#define MAX_TUNING_AMOUNT 3
+#define MAX_TUNING_AMOUNT 4
 #define MAX_LEVEL 10
 #define MAX_EQUIPMENT 2
 

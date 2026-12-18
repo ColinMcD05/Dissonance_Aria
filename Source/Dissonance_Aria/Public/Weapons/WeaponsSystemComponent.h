@@ -36,9 +36,8 @@ private:
 #pragma endregion
 
 #pragma region Tunings
-	//Tuning that is always equipped and considered the base weapon
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tunings", meta = (AllowPrivateAccess = "true"))
-	UPDA_Tuning* baseTuning;
+	UPROPERTY(EditDefaultsOnly, Category = "Tuning")
+	float tuningResetTime = 1;
 
 	TArray<UPDA_Tuning*> equippedTunings;
 

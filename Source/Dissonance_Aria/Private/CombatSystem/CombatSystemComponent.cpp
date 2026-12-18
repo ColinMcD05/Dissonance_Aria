@@ -201,7 +201,7 @@ void UCombatSystemComponent::ResetOnDamage()
 	canAttack = true;
 	passedChargingBeats = 0;
 	isCharging = false;
-	ChangeChargeSuccess(E_ChargeSuccess::None);
+	ChangeChargeSuccess(E_ChargeState::NotCharged);
 }
 
 //Returns if the player can attack this turn
@@ -284,7 +284,7 @@ void UCombatSystemComponent::DealDamage(AActor*& actorHit, FS_DamageInfo& damage
 //Calculates multiplier for combos
 float UCombatSystemComponent::MusicalMultiplier_Implementation()
 {
-	if (musicManager == nullptr)
+	if (IsValid(musicManager))
 		return 1;
 
 	float multiplier = FMath::Abs(0.5f - musicManager->GetHowCloseToBeat());
@@ -329,7 +329,7 @@ bool UCombatSystemComponent::StartCharge()
 
 void UCombatSystemComponent::Charge()
 {
-	if (!isCharging || lastAttackBeat == musicManager->GetFocusedBeat(preBeatLeniency, postBeatLeniency) || chargeSuccess != E_ChargeSuccess::None)
+	if (!isCharging || lastAttackBeat == musicManager->GetFocusedBeat(preBeatLeniency, postBeatLeniency) || chargeSuccess != E_ChargeState::NotCharged)
 		return;
 
 	if (passedChargingBeats < maxChargedBeat)
@@ -370,13 +370,13 @@ void UCombatSystemComponent::StopCharge()
 
 void UCombatSystemComponent::ChargeAttack()
 {
-	ChangeChargeSuccess(E_ChargeSuccess::Success);
+	ChangeChargeSuccess(E_ChargeState::Success);
 	//GameInfoUtilities::PrintToScreen(FString::FromInt(passedChargingBeats));
 }
 
 void UCombatSystemComponent::ChargeFlubbed()
 {
-	ChangeChargeSuccess(E_ChargeSuccess::Failed);
+	ChangeChargeSuccess(E_ChargeState::Failed);
 }
 
 void UCombatSystemComponent::ChargeFailed()
@@ -388,7 +388,7 @@ void UCombatSystemComponent::ChargeFailed()
 
 	ResetAttackInfo();
 
-	ChangeChargeSuccess(E_ChargeSuccess::Failed);
+	ChangeChargeSuccess(E_ChargeState::Failed);
 
 	GetWorld()->GetTimerManager().SetTimer(resetChargeTimer, this, &UCombatSystemComponent::CanChargeAgain, 0.5f);
 }
@@ -399,7 +399,7 @@ void UCombatSystemComponent::CancelCharge()
 		return;
 
 	isCharging = false;
-	OnChargeSuccessChange.Broadcast(E_ChargeSuccess::None, 0);
+	OnChargeSuccessChange.Broadcast(E_ChargeState::NotCharged, 0);
 	GetWorld()->GetTimerManager().SetTimer(resetChargeTimer, this, &UCombatSystemComponent::CanChargeAgain, 0.5f);
 }
 
@@ -409,18 +409,18 @@ bool UCombatSystemComponent::GetChargeInfo(int& currentChargeCount)
 	return isCharging;
 }
 
-void UCombatSystemComponent::ChangeChargeSuccess(E_ChargeSuccess newSuccess)
+void UCombatSystemComponent::ChangeChargeSuccess(E_ChargeState newSuccess)
 {
 	chargeSuccess = newSuccess;
 
 	OnChargeSuccessChange.Broadcast(chargeSuccess, passedChargingBeats);
 
-	if(newSuccess != E_ChargeSuccess::Success)
+	if(newSuccess != E_ChargeState::Success)
 	{
 		passedChargingBeats = 0;
 	}
 
-	if (newSuccess == E_ChargeSuccess::None)
+	if (newSuccess == E_ChargeState::NotCharged)
 	{
 		canAttack = true;
 		isCharging = false;

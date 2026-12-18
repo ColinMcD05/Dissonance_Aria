@@ -78,7 +78,7 @@ private:
 	UWeaponsSystemComponent* weaponsSystem;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
-	UDamageSystemComponent* damageSystem;
+	TObjectPtr<UDamageSystemComponent> damageSystem;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	AWeaponActor* weapon;
@@ -278,7 +278,7 @@ public:
 	void ResetIsCharging();
 
 	UFUNCTION()
-	void ChargeAttack(E_ChargeSuccess success, int chargeCount);
+	void ChargeAttack(E_ChargeState success, int chargeCount);
 
 	UFUNCTION(BlueprintCallable, Category = "Components")
 	void ChargeAnimationDone();
